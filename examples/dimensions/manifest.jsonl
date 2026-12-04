@@ -1,0 +1,2 @@
+{"schema":"Manifest/v1","asset":"sha256:22cbdb0e843e85032f3f59e5945a245d39ff3110532db37e7b5d1570ed0588d2","root":"images","sources":["truncated.png"]}
+{"schema":"Manifest/v1","asset":"sha256:3535303c93e037ff7547de914ffb5f892f3aeea2253b6cab99badcf9cdbbf834","root":"images","sources":["tile.png","versions/tile-copy.png"]}

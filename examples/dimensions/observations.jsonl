@@ -1,0 +1,2 @@
+{"schema":"Observation/v1","asset":"sha256:22cbdb0e843e85032f3f59e5945a245d39ff3110532db37e7b5d1570ed0588d2","detector":"dimensions","dimension":"image.size","sources":["truncated.png"],"status":"error","value":null,"error":"image data is invalid, incomplete or unsupported"}
+{"schema":"Observation/v1","asset":"sha256:3535303c93e037ff7547de914ffb5f892f3aeea2253b6cab99badcf9cdbbf834","detector":"dimensions","dimension":"image.size","sources":["tile.png","versions/tile-copy.png"],"status":"ok","value":{"width":32,"height":18},"source":"tile.png"}
