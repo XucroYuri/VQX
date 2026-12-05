@@ -1,0 +1,691 @@
+{
+  "source_sha256": {
+    "engine": {
+      "before": "2d68bbd674be74cf6e4ed0b8605918aa760a9449298436ede087af4a12a3753a",
+      "current": "66661df4af8ed4d68b4f0b469d9c6af1d59a32d16f7a2a067220dbed7e848a3d"
+    },
+    "node": "668239280b873923ca2d23616d00d5384ca4b9f8ff26e284523661e1fbbe2c90",
+    "benchmark_python": "a566efe450917e259d11e0e48398636af0333a2b95125d294082492f20013602"
+  },
+  "runtime": {
+    "python": "3.13.13",
+    "onnxruntime": "1.22.0",
+    "pillow": "13.0.0",
+    "numpy": "2.5.5"
+  },
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "repeats": 8,
+  "assets": 2,
+  "sources": 3,
+  "model_sha256": {
+    "model.onnx": "e6774bff34d43bd49f75a47db4ef217dce701c9847b546523eb85ff6dbba1db1",
+    "selected_tags.csv": "298633d94d0031d2081c0893f29c82eab7f0df00b08483ba8f29d1e979441217"
+  },
+  "verified": {
+    "manifest_sha256": "2a2cf963db1207ab53a5e3565a0cfcc48877ddbd47483b078d9a063c8bd66f9d",
+    "report_sha256": "f230833596e9d2c87d35e30de30789d424b0d097a092b631db0cb054d26b8b62",
+    "job": {
+      "schema": "Job/v1",
+      "detector": "wd-tags",
+      "batch": "sha256:a24253525df77beee26a814ed83ef36214bfa076ca9ce6fa1234390c20bfb4ea",
+      "total": 2,
+      "ok": 2,
+      "pending": 0,
+      "status": "complete"
+    },
+    "partial_database_sha256": "b86d15bcf31178a3467c362daa52f8b8d943a293a212fdf78576b5357dd0234e",
+    "full_database_sha256": "da93a7b52c76553c209a6a6676529c89fbc8f524299dbc3b77ecf346c645f996"
+  },
+  "workloads": {
+    "full": {
+      "current": {
+        "wall": {
+          "p50_ms": 893.4104165,
+          "p95_ms": 1210.239938,
+          "ns": [
+            822864380,
+            828250263,
+            906277736,
+            1210239938,
+            902230147,
+            884590686,
+            1029329998,
+            819793893
+          ]
+        },
+        "cpu": {
+          "p50_ms": 892.8814595,
+          "p95_ms": 1209.507523,
+          "ns": [
+            822482748,
+            827825076,
+            905860763,
+            1209507523,
+            901300723,
+            884462196,
+            1029281378,
+            819548649
+          ]
+        },
+        "samples": [
+          {
+            "wall_ns": 822864380,
+            "cpu_ns": 822482748,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 828250263,
+            "cpu_ns": 827825076,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 906277736,
+            "cpu_ns": 905860763,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 1210239938,
+            "cpu_ns": 1209507523,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 902230147,
+            "cpu_ns": 901300723,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 884590686,
+            "cpu_ns": 884462196,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 1029329998,
+            "cpu_ns": 1029281378,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 819793893,
+            "cpu_ns": 819548649,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          }
+        ]
+      },
+      "before": {
+        "wall": {
+          "p50_ms": 936.899503,
+          "p95_ms": 1183.454159,
+          "ns": [
+            831605624,
+            829447758,
+            1090543801,
+            1183454159,
+            945266324,
+            928532682,
+            1006753530,
+            827325776
+          ]
+        },
+        "cpu": {
+          "p50_ms": 936.161305,
+          "p95_ms": 1176.886005,
+          "ns": [
+            831254745,
+            829185685,
+            1089837245,
+            1176886005,
+            945148276,
+            927174334,
+            1006650649,
+            827188474
+          ]
+        },
+        "samples": [
+          {
+            "wall_ns": 831605624,
+            "cpu_ns": 831254745,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 829447758,
+            "cpu_ns": 829185685,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 1090543801,
+            "cpu_ns": 1089837245,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 1183454159,
+            "cpu_ns": 1176886005,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 945266324,
+            "cpu_ns": 945148276,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 928532682,
+            "cpu_ns": 927174334,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 1006753530,
+            "cpu_ns": 1006650649,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 827325776,
+            "cpu_ns": 827188474,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          }
+        ]
+      }
+    },
+    "status": {
+      "current": {
+        "wall": {
+          "p50_ms": 995.7196625,
+          "p95_ms": 1188.805862,
+          "ns": [
+            920111412,
+            1059753197,
+            1188805862,
+            849321778,
+            1074750548,
+            1089054328,
+            931686128,
+            807278580
+          ]
+        },
+        "cpu": {
+          "p50_ms": 993.471481,
+          "p95_ms": 1188.361919,
+          "ns": [
+            919956728,
+            1055894053,
+            1188361919,
+            849250115,
+            1073791705,
+            1088434913,
+            931048909,
+            807022446
+          ]
+        },
+        "samples": [
+          {
+            "wall_ns": 920111412,
+            "cpu_ns": 919956728,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 1059753197,
+            "cpu_ns": 1055894053,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 1188805862,
+            "cpu_ns": 1188361919,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 849321778,
+            "cpu_ns": 849250115,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 1074750548,
+            "cpu_ns": 1073791705,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 1089054328,
+            "cpu_ns": 1088434913,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 931686128,
+            "cpu_ns": 931048909,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 807278580,
+            "cpu_ns": 807022446,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          }
+        ]
+      },
+      "before": {
+        "wall": {
+          "p50_ms": 983.172936,
+          "p95_ms": 1169.067511,
+          "ns": [
+            1007947414,
+            1076478006,
+            1169067511,
+            898121417,
+            1128632967,
+            958398458,
+            875456968,
+            843658595
+          ]
+        },
+        "cpu": {
+          "p50_ms": 982.8834995,
+          "p95_ms": 1168.20875,
+          "ns": [
+            1007436996,
+            1075362476,
+            1168208750,
+            897618947,
+            1128301106,
+            958330003,
+            875069967,
+            843133224
+          ]
+        },
+        "samples": [
+          {
+            "wall_ns": 1007947414,
+            "cpu_ns": 1007436996,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 1076478006,
+            "cpu_ns": 1075362476,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 1169067511,
+            "cpu_ns": 1168208750,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 898121417,
+            "cpu_ns": 897618947,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 1128632967,
+            "cpu_ns": 1128301106,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 958398458,
+            "cpu_ns": 958330003,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 875456968,
+            "cpu_ns": 875069967,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 843658595,
+            "cpu_ns": 843133224,
+            "model_opens": 1,
+            "vocab_opens": 1,
+            "session_inits": 0,
+            "inference_runs": 0,
+            "submitted_bytes": []
+          }
+        ]
+      }
+    },
+    "partial": {
+      "current": {
+        "wall": {
+          "p50_ms": 4086.4161805,
+          "p95_ms": 5263.030837,
+          "ns": [
+            4189513350,
+            5021113768,
+            4506458398,
+            5263030837,
+            3722017915,
+            3702664015,
+            3983319011,
+            3704986643
+          ]
+        },
+        "cpu": {
+          "p50_ms": 5882.028496,
+          "p95_ms": 7432.861328,
+          "ns": [
+            6011217043,
+            7307280388,
+            6552835420,
+            7432861328,
+            5188767270,
+            5233765297,
+            5752839949,
+            5194936159
+          ]
+        },
+        "samples": [
+          {
+            "wall_ns": 4189513350,
+            "cpu_ns": 6011217043,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": [
+              233570304
+            ]
+          },
+          {
+            "wall_ns": 5021113768,
+            "cpu_ns": 7307280388,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": [
+              233570304
+            ]
+          },
+          {
+            "wall_ns": 4506458398,
+            "cpu_ns": 6552835420,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": [
+              233570304
+            ]
+          },
+          {
+            "wall_ns": 5263030837,
+            "cpu_ns": 7432861328,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": [
+              233570304
+            ]
+          },
+          {
+            "wall_ns": 3722017915,
+            "cpu_ns": 5188767270,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": [
+              233570304
+            ]
+          },
+          {
+            "wall_ns": 3702664015,
+            "cpu_ns": 5233765297,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": [
+              233570304
+            ]
+          },
+          {
+            "wall_ns": 3983319011,
+            "cpu_ns": 5752839949,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": [
+              233570304
+            ]
+          },
+          {
+            "wall_ns": 3704986643,
+            "cpu_ns": 5194936159,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": [
+              233570304
+            ]
+          }
+        ]
+      },
+      "before": {
+        "wall": {
+          "p50_ms": 4231.337204,
+          "p95_ms": 5020.867585,
+          "ns": [
+            4032847052,
+            4434729130,
+            4233964889,
+            5020867585,
+            4228709519,
+            4179021203,
+            4284846755,
+            3926968257
+          ]
+        },
+        "cpu": {
+          "p50_ms": 5273.993446,
+          "p95_ms": 6683.126637,
+          "ns": [
+            5081617287,
+            5679842318,
+            5274674553,
+            6683126637,
+            5328916461,
+            5250089724,
+            5273312339,
+            4938970110
+          ]
+        },
+        "samples": [
+          {
+            "wall_ns": 4032847052,
+            "cpu_ns": 5081617287,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 4434729130,
+            "cpu_ns": 5679842318,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 4233964889,
+            "cpu_ns": 5274674553,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 5020867585,
+            "cpu_ns": 6683126637,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 4228709519,
+            "cpu_ns": 5328916461,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 4179021203,
+            "cpu_ns": 5250089724,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 4284846755,
+            "cpu_ns": 5273312339,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": []
+          },
+          {
+            "wall_ns": 3926968257,
+            "cpu_ns": 4938970110,
+            "model_opens": 2,
+            "vocab_opens": 1,
+            "session_inits": 1,
+            "inference_runs": 1,
+            "submitted_bytes": []
+          }
+        ]
+      }
+    }
+  },
+  "scope": "Two generated stills and one duplicate path, one untimed run for each mode and version, then alternating versions and rotating modes. One prior hit in partial mode. Wall and process CPU times cover the public call only, including measurement hooks. Generated model path and CPU affinity are fixed, filesystem cache and host load are uncontrolled."
+}

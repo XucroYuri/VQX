@@ -1,0 +1,71 @@
+{
+  "source_sha256": {
+    "before": "485e9cadbde2e1af83c5cf17e0c3d78c7adbf50c02de2760420424bf31845fdc",
+    "current": "21fb4d0e709009510919200628801abc177a3f6b101772add56e71b917abb306"
+  },
+  "image": [
+    24,
+    12544
+  ],
+  "input": [
+    1,
+    448,
+    448,
+    3
+  ],
+  "samples": {
+    "before": [
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 682792
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 682940
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 683148
+      }
+    ],
+    "current": [
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 55904
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 56068
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 55968
+      }
+    ],
+    "image_triage": [
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 682552
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 682552
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 682244
+      }
+    ]
+  },
+  "byte_equal": true,
+  "scope": "Peak process RSS per fresh Python process, including imports, decoded RGB generation and tensor creation. No ONNX session."
+}

@@ -1,0 +1,70 @@
+{
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "versions": {
+    "python": "3.13.13",
+    "onnxruntime": "1.22.0",
+    "pillow": "13.0.0",
+    "numpy": "2.5.5"
+  },
+  "provider": "CPUExecutionProvider",
+  "execution_mode": "sequential",
+  "intra_op_threads": 2,
+  "inter_op_threads": 2,
+  "model_dir": "/mnt/AIGC/ai/comfyui/models/wd14_tagger/HF/models--SmilingWolf--wd-swinv2-tagger-v3/snapshots/627aef95638667ddcaa3ac8ae625e88ea5b02f51",
+  "model_sha256": {
+    "model.onnx": "e6774bff34d43bd49f75a47db4ef217dce701c9847b546523eb85ff6dbba1db1",
+    "selected_tags.csv": "298633d94d0031d2081c0893f29c82eab7f0df00b08483ba8f29d1e979441217"
+  },
+  "reference_sha256": "b6486db19cbf08e53477be1e08351b2d0db2806b426e94235cc48635a5cd5712",
+  "assets": 2,
+  "sources": 3,
+  "ok": 2,
+  "errors": 0,
+  "atol": 1e-06,
+  "rtol": 0,
+  "max_abs_error": 0.0,
+  "matching_input_tensors": 2,
+  "repeat_byte_equal": true,
+  "observations_sha256": "f230833596e9d2c87d35e30de30789d424b0d097a092b631db0cb054d26b8b62",
+  "per_asset": {
+    "sha256:2b012faf7bba6d0594f1b95d565b21c8c8472d307ece3a77963a467b1732b8f8": {
+      "sources": [
+        "original/rgba-tall.png"
+      ],
+      "reference": {
+        "bad_hands": 3.191828727722168e-05,
+        "bad_anatomy": 0.00010731816291809082,
+        "watermark": 0.004217863082885742
+      },
+      "vqx": {
+        "bad_hands": 3.191828727722168e-05,
+        "bad_anatomy": 0.00010731816291809082,
+        "watermark": 0.004217863082885742
+      }
+    },
+    "sha256:2ba0d58114d1b255d7e5f114b8cfd29e5bc1ec86b91a85243c7ad339eec01d0d": {
+      "sources": [
+        "original/opaque-wide.png",
+        "replica/opaque-wide.png"
+      ],
+      "reference": {
+        "bad_hands": 9.271502494812012e-05,
+        "bad_anatomy": 0.00016734004020690918,
+        "watermark": 0.002406001091003418
+      },
+      "vqx": {
+        "bad_hands": 9.271502494812012e-05,
+        "bad_anatomy": 0.00016734004020690918,
+        "watermark": 0.002406001091003418
+      }
+    }
+  },
+  "wall_ms": {
+    "reference_cold_setup": 1197.473,
+    "reference_evaluate": 1983.704,
+    "vqx_full_api": 4478.899
+  }
+}

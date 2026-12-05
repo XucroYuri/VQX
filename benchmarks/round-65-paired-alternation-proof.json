@@ -1,0 +1,74 @@
+{
+  "source_sha256": {
+    "engine": {
+      "before": "9e3297c09f97b4a38befdcf76db2f7130cdecc39e7ad27fbf39f4e0701196d94",
+      "current": "9e3297c09f97b4a38befdcf76db2f7130cdecc39e7ad27fbf39f4e0701196d94"
+    },
+    "node": {
+      "before": "1b77cfc2c092bfd59256d163e2656014bbade29640dabdf6d4b1186aec60568c",
+      "current": "1b77cfc2c092bfd59256d163e2656014bbade29640dabdf6d4b1186aec60568c"
+    },
+    "benchmark_python": {
+      "before": "6e78e230ba2d14175afe97d660d8bfc371ab1b56a8e46f8ed5198b2a67c9bb16",
+      "current": "6e78e230ba2d14175afe97d660d8bfc371ab1b56a8e46f8ed5198b2a67c9bb16"
+    }
+  },
+  "production_lines": {
+    "engine": 1078,
+    "node": 274,
+    "benchmark_python": 1985
+  },
+  "proof": {
+    "file": "docs/proofs/paired_alternation_drift.smt2",
+    "solver": "z3-solver 5.4.2.0",
+    "timeout_s": 15,
+    "blocks": [
+      "alternating AB pair never exceeds the true ratio: unsat",
+      "symmetric AB/BA pair average never falls below the true ratio: unsat",
+      "no alternating pair falls below the single-step drift bound: unsat",
+      "single-shot A-then-B with drift 0.5 and two steps apart reports at most half the true ratio while every alternating pair stays bounded: sat"
+    ],
+    "results": [
+      "unsat",
+      "unsat",
+      "unsat",
+      "sat"
+    ]
+  },
+  "deletions_attempted": [
+    {
+      "candidate": "engine.batch_status unreachable weights/threads guard",
+      "lines": 2,
+      "decision": "kept",
+      "why": "public API validation mirroring the tested detect_dimensions guard"
+    },
+    {
+      "candidate": "plugin VQXLoadObservations.IS_CHANGED override",
+      "lines": 3,
+      "decision": "kept",
+      "why": "tests call it positionally; inherited **inputs signature rejects that call"
+    }
+  ],
+  "tests": {
+    "engine_model": {
+      "passed": 269,
+      "skipped": 2
+    },
+    "engine_floor": {
+      "passed": 268,
+      "skipped": 3
+    },
+    "engine_host": {
+      "passed": 267,
+      "skipped": 4
+    },
+    "node_comfy": {
+      "passed": 47,
+      "skipped": 0
+    }
+  },
+  "scope": {
+    "proof": "QF_NRA model of linear clock drift; alternating pairs bound the per-pair bias while single-shot comparisons scale with the interval.",
+    "production": "src/vqx, the ComfyUI plugin and the benchmark package are byte-identical to the round-64 end state."
+  }
+}

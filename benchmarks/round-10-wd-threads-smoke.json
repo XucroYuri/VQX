@@ -1,0 +1,164 @@
+{
+  "started_utc": "2026-12-04T17:00:12+00:00",
+  "cpu": {
+    "model": "Intel(R) Xeon(R) E-2286G CPU @ 4.00GHz",
+    "host_logical_cpus": 12,
+    "host_physical_cores": 6,
+    "available_before_pinning": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "package_core_by_cpu": {
+      "0": [
+        0,
+        0
+      ],
+      "1": [
+        0,
+        1
+      ],
+      "2": [
+        0,
+        2
+      ],
+      "3": [
+        0,
+        3
+      ]
+    },
+    "environment": {
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "CUDA_VISIBLE_DEVICES": "",
+      "HF_HUB_OFFLINE": "1"
+    }
+  },
+  "runtime": {
+    "executable": "/mnt/AIGC/apps/image-triage/.venv/bin/python",
+    "python": "3.13.13",
+    "onnxruntime": "1.22.0",
+    "pillow": "13.0.0",
+    "numpy": "2.5.5",
+    "sqlite": "3.50.4",
+    "provider": "CPUExecutionProvider",
+    "execution_mode": "ORT_SEQUENTIAL",
+    "inter_op_threads": 2
+  },
+  "model_dir": "/mnt/AIGC/ai/comfyui/models/wd14_tagger/HF/models--SmilingWolf--wd-swinv2-tagger-v3/snapshots/627aef95638667ddcaa3ac8ae625e88ea5b02f51",
+  "model_sha256": {
+    "model.onnx": "e6774bff34d43bd49f75a47db4ef217dce701c9847b546523eb85ff6dbba1db1",
+    "selected_tags.csv": "298633d94d0031d2081c0893f29c82eab7f0df00b08483ba8f29d1e979441217"
+  },
+  "source_sha256": {
+    "src/vqx/engine.py": "7373fd0f1d0da346458ae07ee19c2cbf35ec0d99e6281c65b27c87380bc36fdc",
+    "src/vqx/state.py": "0fd9eca17be344e95ead35401928634af0cafb19ec1c4856a1793e961ee5bb7e",
+    "src/vqx/wd.py": "05d750ac95ab18181a8cb40c28b0b122c353d3b8822d1da35564fc99e4c5d4fd",
+    "benchmarks/bench_wd.py": "caf7a72ec991dffaa300885ee0a77f78a3bdd5eedc1bf01d8f46e9624e6dfce4",
+    "benchmarks/bench_wd_state.py": "3b5dfa0bf109727cbe33916a659d0ab8dc7cdd4a9e00d9c0cc6f667f2f0abb64",
+    "benchmarks/bench_wd_threads.py": "fc294801d53b59437e55bd2fd126417a50d0125c592daa29c5f1009b760adc96"
+  },
+  "assets": 2,
+  "sources": 3,
+  "pairs": 1,
+  "manifest_sha256": "2a2cf963db1207ab53a5e3565a0cfcc48877ddbd47483b078d9a063c8bd66f9d",
+  "pending_batch_ids": {
+    "2": "sha256:79426b0e8062f136ae4edbb1db3fe8eebff7289dc6f15a76dada380888955acc",
+    "4": "sha256:d82eb4a68c206fa780bcc301f6c56ea48ef2cc7da0d03e6e0590e1292c9bb3c2"
+  },
+  "verification": {
+    "atol": 1e-06,
+    "rtol": 0,
+    "tag_order": [
+      "bad_hands",
+      "bad_anatomy",
+      "watermark"
+    ],
+    "output_shape_per_run": [
+      1,
+      10861
+    ],
+    "same_prepared_input_tensors": true,
+    "same_ordered_non_score_fields_except_intra_op_threads": true,
+    "max_abs_delta_across_pairs": {
+      "selected": 0.0,
+      "full_vector": 0.0
+    }
+  },
+  "summary": {
+    "detect_wall": {
+      "p50_ms": {
+        "2": 4377.92202,
+        "4": 3582.235201
+      },
+      "ratio_of_p50_2_over_4": 1.2221202055012692,
+      "median_paired_ratio_2_over_4": 1.222120205501269
+    },
+    "ort_total": {
+      "p50_ms": {
+        "2": 2034.988609,
+        "4": 1421.042377
+      },
+      "ratio_of_p50_2_over_4": 1.4320393550093264,
+      "median_paired_ratio_2_over_4": 1.4320393550093264
+    }
+  },
+  "samples": [
+    {
+      "pair": 1,
+      "runs": [
+        {
+          "threads": 2,
+          "detect_wall_ns": 4377922020,
+          "ort_total_ns": 2034988609,
+          "ort_run_ns": [
+            1018393745,
+            1016594864
+          ],
+          "session_inits": 1,
+          "observations_sha256": "f230833596e9d2c87d35e30de30789d424b0d097a092b631db0cb054d26b8b62",
+          "max_abs_delta_vs_first": {
+            "selected": 0.0,
+            "full_vector": 0.0
+          }
+        },
+        {
+          "threads": 4,
+          "detect_wall_ns": 3582235201,
+          "ort_total_ns": 1421042377,
+          "ort_run_ns": [
+            703002598,
+            718039779
+          ],
+          "session_inits": 1,
+          "observations_sha256": "a8a1c6390054d060ea295667206a9a61187ae32428283ac7a4033d4641f5e3c4",
+          "max_abs_delta_vs_first": {
+            "selected": 0.0,
+            "full_vector": 0.0
+          }
+        }
+      ],
+      "paired_max_abs_delta": {
+        "selected": 0.0,
+        "full_vector": 0.0
+      }
+    }
+  ],
+  "scope": "Only deterministic synthetic stills on this CPU configuration. One process, one shared manifest, alternating adjacent pairs, one fresh CPU session per detection, batch size one. Full detect wall time includes weights and vocabulary loading, manifest and source I/O, preprocessing, inference, JSONL publication and the ORT wrappers. ORT time sums only real InferenceSession.run calls. Wrappers retain input and output arrays until the call finishes. Pin, fixture, status and comparison checks run outside the timers. Model verification reads weights before timing. OS cache, clock speeds and system load are uncontrolled. No inference warmup, checkpoint or GPU. These data measure timing and numerical agreement for this fixed input shape, model, runtime and hardware."
+}

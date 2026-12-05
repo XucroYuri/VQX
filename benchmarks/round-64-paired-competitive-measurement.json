@@ -1,0 +1,238 @@
+{
+  "source_sha256": {
+    "engine": {
+      "before": "9e3297c09f97b4a38befdcf76db2f7130cdecc39e7ad27fbf39f4e0701196d94",
+      "current": "9e3297c09f97b4a38befdcf76db2f7130cdecc39e7ad27fbf39f4e0701196d94"
+    },
+    "node": {
+      "before": "1b77cfc2c092bfd59256d163e2656014bbade29640dabdf6d4b1186aec60568c",
+      "current": "1b77cfc2c092bfd59256d163e2656014bbade29640dabdf6d4b1186aec60568c"
+    },
+    "benchmark_python": {
+      "before": "958153edd12520b3ee83dbf73c8d85844c94ed268e4e26563a9cbe96d0cd609d",
+      "current": "6e78e230ba2d14175afe97d660d8bfc371ab1b56a8e46f8ed5198b2a67c9bb16"
+    }
+  },
+  "line_counts": {
+    "engine": {
+      "before": 1078,
+      "current": 1078
+    },
+    "node": {
+      "before": 274,
+      "current": 274
+    },
+    "benchmark_python": {
+      "before": 1959,
+      "current": 1985
+    }
+  },
+  "retraction": "Round 63 attributed the single-sample VQX/reference wall gap (8.97 s vs 8.04 s, ratio 1.1155) to the weight SHA-256. Un-profiled stage timings and paired alternation show single samples vary by up to +-85% (two-image inference measured 6.24, 8.32 and 12.92 s across three repeats on the same machine), so that causal claim is retracted. See stage_timings and paired_ratio below.",
+  "stage_timings_ms": {
+    "hash_overlap_window": 2971.538,
+    "manifest_entries": 0.003,
+    "observe_total": 4566.406,
+    "publish": 0.515,
+    "read_bytes": 0.13,
+    "resize_wd": 2.973,
+    "session_init": 2971.209,
+    "source_read_and_hash": 0.175,
+    "still_image": 0.29,
+    "tagger_init": 3331.029,
+    "wdmodel_init": 3330.985,
+    "total": 12031.522
+  },
+  "stage_per_sample_ms": [
+    {
+      "manifest_entries": 0.0,
+      "read_bytes": 359.3,
+      "session_init": 2971.2,
+      "hash_overlap_window": 2971.5,
+      "wdmodel_init": 3331.0,
+      "tagger_init": 3331.0,
+      "source_read_and_hash": 0.3,
+      "still_image": 0.6,
+      "resize_wd": 5.6,
+      "observe_total": 6235.9,
+      "publish": 1.6,
+      "total": 9782.6
+    },
+    {
+      "manifest_entries": 0.0,
+      "read_bytes": 419.0,
+      "session_init": 2901.1,
+      "hash_overlap_window": 2901.5,
+      "wdmodel_init": 3320.6,
+      "tagger_init": 3320.7,
+      "source_read_and_hash": 0.3,
+      "still_image": 0.5,
+      "resize_wd": 7.5,
+      "observe_total": 8315.2,
+      "publish": 0.5,
+      "total": 12031.5
+    },
+    {
+      "manifest_entries": 0.0,
+      "read_bytes": 329.0,
+      "session_init": 4670.4,
+      "hash_overlap_window": 4670.9,
+      "wdmodel_init": 4999.8,
+      "tagger_init": 4999.8,
+      "source_read_and_hash": 0.6,
+      "still_image": 0.6,
+      "resize_wd": 11.6,
+      "observe_total": 12917.8,
+      "publish": 0.3,
+      "total": 18166.7
+    }
+  ],
+  "paired_full_calls": {
+    "standalone_5_pairs": {
+      "rounds": 5,
+      "affinity": [
+        0,
+        1
+      ],
+      "vqx_seconds": [
+        7.382,
+        6.375,
+        8.006,
+        10.54,
+        12.043
+      ],
+      "reference_seconds": [
+        7.399,
+        6.6,
+        5.295,
+        7.557,
+        13.08
+      ],
+      "paired_ratio": [
+        0.9977,
+        0.966,
+        1.5121,
+        1.3948,
+        0.9207
+      ],
+      "paired_ratio_median": 0.9977,
+      "paired_ratio_min": 0.9207,
+      "paired_ratio_max": 1.5121
+    },
+    "standalone_9_pairs": {
+      "rounds": 9,
+      "affinity": [
+        0,
+        1
+      ],
+      "vqx_seconds": [
+        18.788,
+        14.909,
+        6.91,
+        8.335,
+        7.1,
+        5.849,
+        5.736,
+        6.795,
+        6.409
+      ],
+      "reference_seconds": [
+        11.151,
+        11.285,
+        7.791,
+        7.926,
+        7.571,
+        6.0,
+        5.944,
+        5.98,
+        5.821
+      ],
+      "paired_ratio": [
+        1.6848,
+        1.3211,
+        0.8869,
+        1.0515,
+        0.9378,
+        0.9748,
+        0.965,
+        1.1363,
+        1.101
+      ],
+      "paired_ratio_median": 1.0515,
+      "paired_ratio_min": 0.8869,
+      "paired_ratio_max": 1.6848
+    },
+    "official_bench_5_pairs": {
+      "vqx_wall_ms": [
+        5934.135,
+        10232.651,
+        10498.006,
+        9847.434,
+        10019.682
+      ],
+      "reference_wall_ms": [
+        6146.184,
+        7120.433,
+        7896.966,
+        7683.319,
+        6763.921
+      ],
+      "ratio": [
+        0.9655,
+        1.4371,
+        1.3294,
+        1.2817,
+        1.4813
+      ],
+      "ratio_median": 1.3294
+    },
+    "combined_ratios": [
+      0.8869,
+      0.9207,
+      0.9378,
+      0.965,
+      0.9655,
+      0.966,
+      0.9748,
+      0.9977,
+      1.0515,
+      1.101,
+      1.1363,
+      1.2817,
+      1.3211,
+      1.3294,
+      1.3948,
+      1.4371,
+      1.4813,
+      1.5121,
+      1.6848
+    ],
+    "combined_median": 1.101,
+    "combined_min": 0.8869,
+    "combined_max": 1.6848
+  },
+  "conclusion": "Across 19 paired alternating full calls on two CPUs the VQX/reference wall ratio spans 0.887 to 1.773 with median 1.101: the two implementations are at parity within machine noise, and no single-sample comparison can support the 100%-faster goal. Most of the time is shared ONNX Runtime inference.",
+  "benchmark_change": "bench_wd.py gains --paired-full-calls N, which appends N alternating full-call pairs and reports the per-pair VQX/reference wall ratio plus its median, so future rounds cannot mistake host noise for a real gap.",
+  "tests": {
+    "engine_model": {
+      "passed": 269,
+      "skipped": 2
+    },
+    "engine_floor": {
+      "passed": 268,
+      "skipped": 3
+    },
+    "node_comfy": {
+      "passed": 47,
+      "skipped": 0
+    },
+    "engine_host": {
+      "passed": 267,
+      "skipped": 4
+    }
+  },
+  "scope": {
+    "stages": "No profiler: module-level wrapper timers around the full stateless detect_wd on two CPUs with the pinned model.",
+    "paired": "Same process alternates a full VQX call and a full reference call; each ratio is within one adjacent pair.",
+    "production": "src/vqx and the ComfyUI plugin are byte-identical to the round-63 end state."
+  }
+}

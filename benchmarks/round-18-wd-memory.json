@@ -1,0 +1,25 @@
+{
+  "python": "3.13.13",
+  "source_size": [
+    12000,
+    24
+  ],
+  "output_size": [
+    448,
+    448
+  ],
+  "current_source_sha256": "56a479628a1e9b08f13b23f429fce04115c88616b75685428b3eab5de43b99c1",
+  "measurements": {
+    "before": {
+      "rss_kib": 611340,
+      "output_sha256": "1c38e500190d6a3ed7c8a96a98fc4d635de9f0a58ddb4ecffb210c8dfacd5d5a",
+      "pillow": "13.0.0"
+    },
+    "current": {
+      "rss_kib": 48260,
+      "output_sha256": "1c38e500190d6a3ed7c8a96a98fc4d635de9f0a58ddb4ecffb210c8dfacd5d5a",
+      "pillow": "13.0.0"
+    }
+  },
+  "scope": "One separate Linux process each. ru_maxrss includes Python imports, fixture creation and Pillow resize. No ONNX or NumPy."
+}

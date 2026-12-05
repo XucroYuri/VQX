@@ -1,0 +1,85 @@
+; Model an audited deterministic decoder on an immutable byte stream.
+; The plugin audit supplies the premises about verify, open warnings and
+; whether the still-image probe can change the decoder's position or state.
+(set-logic QF_UFLIA)
+(set-option :produce-models true)
+
+(declare-sort InputBytes 0)
+(declare-sort Decoder 0)
+(declare-const content InputBytes)
+(declare-const after-probe Decoder)
+(declare-fun open (InputBytes) Decoder)
+(declare-fun decode (Decoder) Int)
+(declare-const verify-succeeds Bool)
+(declare-const open-warnings Int)
+(assert (>= open-warnings 0))
+
+(define-fun legacy () Int (ite verify-succeeds (decode (open content)) (- 1)))
+(define-fun reused () Int (decode after-probe))
+
+(echo "Reusing a fresh decoder with a nonchecking verifier and silent open preserves outcomes (unsat)")
+(push)
+(assert verify-succeeds)
+(assert (= after-probe (open content)))
+(assert (= open-warnings 0))
+(assert (or (distinct legacy reused) (distinct (* 2 open-warnings) open-warnings)))
+(check-sat)
+(pop)
+
+(echo "A verifier can reject an input that a pixel decoder accepts (sat)")
+(push)
+(assert (not verify-succeeds))
+(assert (= after-probe (open content)))
+(assert (= reused 0))
+(assert (distinct legacy reused))
+(check-sat)
+(pop)
+
+(echo "A prior animation probe can change later decoding even without verifier checks (sat)")
+(push)
+(assert verify-succeeds)
+(assert (distinct legacy reused))
+(check-sat)
+(pop)
+
+(echo "One opener warning becomes two with a reopen (sat)")
+(push)
+(assert (= open-warnings 1))
+(assert (distinct (* 2 open-warnings) open-warnings))
+(check-sat)
+(pop)
+
+; Module names only label code. A wrapper may preserve its target's labels
+; while adding behavior. Dispatch can also consult plugins preceding the
+; selected one during both opens.
+(declare-const same-opener-module Bool)
+(declare-const same-verifier-module Bool)
+(declare-fun open-at (InputBytes Int) Decoder)
+(declare-const selected-opener-warnings Int)
+(declare-const earlier-probe-warnings Int)
+
+(echo "A wrapped factory can keep its name and return different pixels on reopen (sat)")
+(push)
+(assert same-opener-module)
+(assert (= after-probe (open-at content 1)))
+(assert (distinct (decode (open-at content 1)) (decode (open-at content 2))))
+(check-sat)
+(pop)
+
+(echo "A wrapped verifier can keep its name and reject valid pixels (sat)")
+(push)
+(assert same-verifier-module)
+(assert (not verify-succeeds))
+(assert (>= (decode after-probe) 0))
+(assert (distinct legacy reused))
+(check-sat)
+(pop)
+
+(echo "An earlier probe can emit warnings even when the selected opener is silent (sat)")
+(push)
+(assert (= selected-opener-warnings 0))
+(assert (= earlier-probe-warnings 1))
+(assert (= open-warnings (+ selected-opener-warnings earlier-probe-warnings)))
+(assert (distinct (* 2 open-warnings) open-warnings))
+(check-sat)
+(pop)

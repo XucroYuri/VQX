@@ -1,12 +1,18 @@
+import io
 import json
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
+from itertools import permutations
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
+
+from vqx import cli
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "dimensions"
 
@@ -38,6 +44,22 @@ class DimensionsCLITest(unittest.TestCase):
 
     def assert_success(self, result: subprocess.CompletedProcess[str]):
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_dimension_model_flags_fail_in_option_priority_not_argv_order(self):
+        flags = (("--threads", "2"), ("--weights-sha256", "a" * 64), ("--model-dir", "models"))
+        for command in ("detect", "status"):
+            required = ["--out", str(self.observations)] if command == "detect" else ["--state", str(self.root / "batch.sqlite")]
+            args = [command, "--detector", "dimensions", "--manifest", str(self.manifest), *required]
+            for count in (2, 3):
+                for supplied in permutations(flags, count):
+                    first = next(flag for flag, value in reversed(flags) if (flag, value) in supplied)
+                    with (self.subTest(command=command, supplied=supplied),
+                          patch.object(cli, "detect_dimensions", side_effect=AssertionError("started detection")),
+                          patch.object(cli, "batch_status", side_effect=AssertionError("queried state")),
+                          redirect_stderr(io.StringIO()) as stderr, self.assertRaises(SystemExit) as failure):
+                        cli.main([*args, *(item for pair in supplied for item in pair)])
+                    self.assertEqual(failure.exception.code, 2)
+                    self.assertTrue(stderr.getvalue().endswith(f"vqx {command}: error: {first} is only supported for wd-tags\n"))
 
     def test_example_matches_shared_fixtures_on_repeat(self):
         shutil.copytree(EXAMPLE / "images", self.images)

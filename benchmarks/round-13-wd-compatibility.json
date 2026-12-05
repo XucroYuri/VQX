@@ -1,0 +1,32 @@
+{
+  "baseline_source": "334000ac642fa731c6f26e912164baf56ea6100d4c19966428246aba3b683351",
+  "current_source": "489ebec09ad8d8d7a289338b984d91db598011cd9217d09be758034dc0de93ec",
+  "model_sha256": {
+    "model.onnx": "e6774bff34d43bd49f75a47db4ef217dce701c9847b546523eb85ff6dbba1db1",
+    "selected_tags.csv": "298633d94d0031d2081c0893f29c82eab7f0df00b08483ba8f29d1e979441217"
+  },
+  "provider": "CPUExecutionProvider",
+  "runtime": "1.22.0",
+  "assets": 2,
+  "sources": 3,
+  "status": {
+    "schema": "Job/v1",
+    "detector": "wd-tags",
+    "batch": "sha256:181b6a7f006bb98ae36124cda9a95e57dcb61d4cccfad8422a0640ecbbac9a9a",
+    "total": 2,
+    "ok": 2,
+    "pending": 0,
+    "status": "complete"
+  },
+  "report_sha256": "f230833596e9d2c87d35e30de30789d424b0d097a092b631db0cb054d26b8b62",
+  "same_stateless_and_replay_bytes": true,
+  "legacy_checkpoint_unchanged": true,
+  "cold_calls": {
+    "session_inits": 1,
+    "inference_runs": 2
+  },
+  "replay_and_status_calls": {
+    "session_inits": 0,
+    "inference_runs": 0
+  }
+}

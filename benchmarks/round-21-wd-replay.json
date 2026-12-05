@@ -1,0 +1,107 @@
+{
+  "source_sha256": {
+    "before": "b648b133d008a9b5b3800e85f9110152c7ee2dc6acdd47d58788860a33dd57da",
+    "current": "1fa7b810b263765e3a70f5e19f2c4a3bc6987845b4751d7570e14a3c1cf37c80"
+  },
+  "cpu_affinity": [
+    0
+  ],
+  "runtime": {
+    "python": "3.13.13",
+    "onnxruntime": "1.22.0",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "sqlite": "3.50.4"
+  },
+  "assets": 1024,
+  "repeats": 30,
+  "checkpoint_status": {
+    "schema": "Job/v1",
+    "detector": "wd-tags",
+    "batch": "sha256:97707b21a59e9ea17358b0d7fb74872a43088f427f013f3aa3734fee75798c90",
+    "total": 1024,
+    "ok": 1024,
+    "pending": 0,
+    "status": "complete"
+  },
+  "observations_sha256": "d398add9ccb06e7e7d94eb6c266dc94de54b8dec926c0af5ec14d209fde8211a",
+  "checkpoint_sha256": "02d6dcfcd3e35d565f58dda5f6645d81fe62c8aa7f6bff332f07920cf851f5b8",
+  "byte_equal": true,
+  "same_status": true,
+  "session_initializations_during_parity_check": 0,
+  "samples": {
+    "before": {
+      "p50_ms": 34.317866,
+      "p95_ms": 53.098831,
+      "ns": [
+        51574540,
+        49006173,
+        30886391,
+        53098831,
+        38060520,
+        42620854,
+        37736006,
+        35550384,
+        37991422,
+        32300381,
+        42925401,
+        41053924,
+        41360247,
+        66495673,
+        33758382,
+        41803568,
+        29451878,
+        28774265,
+        34877350,
+        28996738,
+        29346964,
+        28666702,
+        28664453,
+        28716206,
+        41628095,
+        29489738,
+        29535324,
+        33423715,
+        29543787,
+        28709791
+      ]
+    },
+    "current": {
+      "p50_ms": 30.3113445,
+      "p95_ms": 57.705367,
+      "ns": [
+        30552717,
+        46011898,
+        80573237,
+        29748991,
+        47113351,
+        32115179,
+        45341739,
+        57150643,
+        31489425,
+        56418001,
+        34181851,
+        41633452,
+        57705367,
+        32146226,
+        38770129,
+        28906448,
+        27588093,
+        28195389,
+        30069972,
+        28201515,
+        28703678,
+        28398524,
+        27983917,
+        28144147,
+        29514677,
+        28670641,
+        29288563,
+        32453065,
+        28552730,
+        28660921
+      ]
+    }
+  },
+  "scope": "Pinned API replay with simulated valid scores and real model provenance. No model session is required. Timings include vocabulary reads, manifest preflight, SQLite reads, validation and atomic publication. Both versions share one database, with one parity warm-up and alternating orders. File cache and system load are uncontrolled."
+}

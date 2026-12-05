@@ -1,0 +1,40 @@
+{
+  "source_sha256": {
+    "before": "cb36a17b9067744957631a948f64642e557f25e34183fa620c3af629c1bed285",
+    "current": "4baa71db81f25235ccbc2a17272ba355dfdde0e55da8ac1b7e5357a1e85dd414"
+  },
+  "status": {
+    "schema": "Job/v1",
+    "detector": "wd-tags",
+    "batch": "sha256:2723bd36fe96447a80a8869d10fb62e9da5fa57e0e653969783560ca254cb6e1",
+    "total": 5,
+    "ok": 5,
+    "pending": 0,
+    "status": "complete"
+  },
+  "observation_sha256": "21d2e4f7bf44a0f0fb70d563e071bd78668dc126dc6d32b0da6059fe59c066ed",
+  "database_sha256": "376bc3d9c3934b73d40e9ae9b413631e440213c1e6ce14cfaee34820624464af",
+  "mixed_error_sha256": "98dee3c1783c7ed71f96cdd6297197d23b6216cfad66c918d9fcf65720b0aa05",
+  "fresh_database_byte_equal": true,
+  "offline_database_byte_equal": true,
+  "offline_calls": {
+    "session_inits": 0,
+    "inference_runs": 0
+  },
+  "fresh_calls": {
+    "session_inits": 1,
+    "inference_runs": 5
+  },
+  "stateless_calls": {
+    "session_inits": 1,
+    "inference_runs": 5
+  },
+  "mixed_failure_calls": {
+    "session_inits": 2,
+    "inference_runs": 0
+  },
+  "resume_calls": {
+    "session_inits": 1,
+    "inference_runs": 1
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "fixture": "Round 7 opaque-wide and RGBA-tall synthetic PNGs recreated in memory and verified by SHA-256",
+  "versions": {
+    "python": "3.13.13",
+    "onnxruntime": "1.22.0",
+    "pillow": "13.0.0",
+    "numpy": "2.5.5"
+  },
+  "provider": "CPUExecutionProvider",
+  "cpu_affinity": [4, 5],
+  "intra_op_threads": 2,
+  "inter_op_threads": 2,
+  "execution_mode": "sequential",
+  "graph_optimization": "ORT_ENABLE_ALL",
+  "timing_scope": "Warm session.run only, one warmup then three measurements for each still and model, alternating still order, float model first",
+  "input_shape": [1, 448, 448, 3],
+  "output_shape": [1, 10861],
+  "assets": {
+    "float_model": {
+      "bytes": 467460978,
+      "sha256": "e6774bff34d43bd49f75a47db4ef217dce701c9847b546523eb85ff6dbba1db1",
+      "pooled_p50_inference_ms": 949.692731
+    },
+    "int8_model": {
+      "bytes": 175575102,
+      "sha256": "9f9f35739b3d28f5df5214f0fbfc07cca172c6327309571c0a5c3db21afdfeaf",
+      "pooled_p50_inference_ms": 838.435541
+    },
+    "vocabulary_sha256": "298633d94d0031d2081c0893f29c82eab7f0df00b08483ba8f29d1e979441217"
+  },
+  "signals": ["bad_hands", "bad_anatomy", "watermark"],
+  "signal_columns": [4264, 1782, 380],
+  "signal_atol": 0.000001,
+  "signals_outside_tolerance": 5,
+  "cases": {
+    "opaque_wide": {
+      "float_scores": [0.00009271502494812012, 0.00016734004020690918, 0.002406001091003418],
+      "int8_scores": [0.00010976195335388184, 0.00017684698104858398, 0.0026828348636627197],
+      "float_ms": [908.702458, 990.683004, 1402.710494],
+      "int8_ms": [1154.802751, 821.703687, 795.726742],
+      "changed_columns": 10795,
+      "max_abs_difference": 0.2272999882698059,
+      "max_difference_label": "glitch",
+      "float_top_five": ["general", "no_humans", "rainbow", "border", "blue_background"],
+      "int8_top_five": ["general", "no_humans", "rainbow", "border", "blue_background"],
+      "top_ten_overlap": 9
+    },
+    "rgba_tall": {
+      "float_scores": [0.00003191828727722168, 0.00010731816291809082, 0.004217863082885742],
+      "int8_scores": [0.0000470280647277832, 0.0001074671745300293, 0.004536628723144531],
+      "float_ms": [905.148275, 900.362713, 1302.777167],
+      "int8_ms": [1301.267293, 855.167395, 802.909428],
+      "changed_columns": 10768,
+      "max_abs_difference": 0.43989723920822144,
+      "max_difference_label": "glitch",
+      "float_top_five": ["general", "green_background", "no_humans", "simple_background", "solo"],
+      "int8_top_five": ["green_background", "general", "glitch", "no_humans", "simple_background"],
+      "top_ten_overlap": 8
+    }
+  }
+}

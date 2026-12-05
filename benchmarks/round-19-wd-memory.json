@@ -1,0 +1,32 @@
+{
+  "source_size": [
+    12544,
+    24
+  ],
+  "output_size": [
+    448,
+    448
+  ],
+  "source_sha256": {
+    "before": "56a479628a1e9b08f13b23f429fce04115c88616b75685428b3eab5de43b99c1",
+    "current": "74dde72fb2276946dc56b8b3c2a8b2c3a9a8305eb16a35d46ef4a14f024a64eb"
+  },
+  "measurements": {
+    "image_triage_shape": {
+      "rss_kib": 669388,
+      "output_sha256": "2c4700db3dd7074c9f2d0a049bbcbf3050725181baf53acea422adf2e9005d46",
+      "pillow": "13.0.0"
+    },
+    "before": {
+      "rss_kib": 55120,
+      "output_sha256": "2c4700db3dd7074c9f2d0a049bbcbf3050725181baf53acea422adf2e9005d46",
+      "pillow": "13.0.0"
+    },
+    "current": {
+      "rss_kib": 32516,
+      "output_sha256": "2c4700db3dd7074c9f2d0a049bbcbf3050725181baf53acea422adf2e9005d46",
+      "pillow": "13.0.0"
+    }
+  },
+  "scope": "Separate Linux process per memory peak. Includes imports, generation and resize; no ONNX or NumPy calls. The image-triage shape uses its full-square RGB resize algorithm."
+}

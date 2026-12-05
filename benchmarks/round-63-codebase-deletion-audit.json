@@ -1,0 +1,532 @@
+{
+  "source_sha256": {
+    "engine": {
+      "before": "72da1fd4caf1b8f172955379a9b6d9fcf4227f8a2369fce7610b46061fa0e807",
+      "current": "9e3297c09f97b4a38befdcf76db2f7130cdecc39e7ad27fbf39f4e0701196d94"
+    },
+    "node": {
+      "before": "0196815ee387385dc20f60a955d757f8540989f95a1480f653507dde0d09afb8",
+      "current": "1b77cfc2c092bfd59256d163e2656014bbade29640dabdf6d4b1186aec60568c"
+    },
+    "benchmark_python": {
+      "before": "958153edd12520b3ee83dbf73c8d85844c94ed268e4e26563a9cbe96d0cd609d",
+      "current": "958153edd12520b3ee83dbf73c8d85844c94ed268e4e26563a9cbe96d0cd609d"
+    }
+  },
+  "production_line_ledger": {
+    "round-43-observation-replay.json": {
+      "engine": 968,
+      "node": 275
+    },
+    "round-44-scan-and-wd-geometry.json": {
+      "engine": 982,
+      "node": 275,
+      "benchmarks": 1975
+    },
+    "round-45-decode-and-memory.json": {
+      "engine": 970
+    },
+    "round-46-checkpoint-publication.json": {
+      "before": 970,
+      "current": 985
+    },
+    "round-47-batch-keys-and-score-validation.json": {
+      "before": 985,
+      "current": 994
+    },
+    "round-48-benchmark-and-report-simplification.json": {
+      "engine": 993,
+      "node": 274,
+      "benchmarks": 1952
+    },
+    "round-49-checkpoint-error-reconciliation.json": {
+      "engine": 993,
+      "node": 274,
+      "benchmarks": 1952
+    },
+    "round-50-scan-digests-and-manifest-memory.json": {
+      "engine": 996,
+      "node": 274,
+      "benchmarks": 1952
+    },
+    "round-51-streamed-wd-vocabulary-and-reader.json": {
+      "engine": 1002,
+      "node": 273,
+      "benchmarks": 1952
+    },
+    "round-52-observation-read-and-publish.json": {
+      "engine": 1006,
+      "node": 281,
+      "benchmarks": 1952
+    },
+    "round-53-reader-and-cli-simplification.json": {
+      "engine": 1001,
+      "node": 277,
+      "benchmarks": 1952
+    },
+    "round-54-wd-ordinary-portrait-and-landscape.json": {
+      "engine": 1004,
+      "node": 277,
+      "benchmarks": 1957
+    },
+    "round-55-wd-native-lifetimes.json": {
+      "engine": 1010,
+      "node": 277,
+      "benchmarks": 1961
+    },
+    "round-56-wd-decoded-rgb-core.json": {
+      "engine": 1067,
+      "node": 277,
+      "benchmarks": 1961
+    },
+    "round-57-shared-paths-and-samples.json": {
+      "engine": 1065,
+      "node": 274,
+      "benchmarks": 1959
+    },
+    "round-58-two-source-checks-and-record-order.json": {
+      "engine": 1066,
+      "node": 274,
+      "benchmarks": 1959
+    },
+    "round-59-posix-flat-source-paths.json": {
+      "engine": 1072,
+      "node": 274,
+      "benchmarks": 1959
+    },
+    "round-60-native-rgb-method-identity.json": {
+      "engine": 1070,
+      "node": 274,
+      "benchmark_python": 1959
+    },
+    "round-61-medium-weight-revalidation.json": {
+      "engine": 1080,
+      "node": 274,
+      "benchmark_python": 1959
+    },
+    "round-62-observation-line-release.json": {
+      "engine": 1080,
+      "node": 277,
+      "benchmark_python": 1959
+    }
+  },
+  "line_counts": {
+    "engine": {
+      "before": 1080,
+      "current": 1078
+    },
+    "node": {
+      "before": 277,
+      "current": 274
+    },
+    "benchmark_python": {
+      "before": 1959,
+      "current": 1959
+    }
+  },
+  "deletions_applied": [
+    {
+      "where": "src/vqx/engine.py _matching_bytes",
+      "removed": 1,
+      "why": "Path.read_bytes always returns exact bytes, so the guard on del data was always true"
+    },
+    {
+      "where": "src/vqx/engine.py _write_manifest",
+      "removed": 1,
+      "why": "asset groups are built only by setdefault(..., []).append, so type(names) is list is always true"
+    },
+    {
+      "where": "../ComfyUI-VQX/observations.py _observation_detail",
+      "removed": 3,
+      "why": "JSON never yields a dict subclass, and the subclass branch formatted the same three tags in the same order"
+    },
+    {
+      "where": "../ComfyUI-VQX/__init__.py",
+      "removed": 1,
+      "why": "the module __all__ list had no consumers anywhere in the repository"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "candidate": "state.Batch.successes bare del payload",
+      "lines": 1,
+      "measured_cost": "test_custom_checkpoint_payload_keeps_its_row_factory_lifetime fails: a custom row factory keeps a str subclass alive until the next row"
+    },
+    {
+      "candidate": "wd numeric bicubic certificate",
+      "lines": 38,
+      "measured_cost": "retained padding bands fall from 60 to 30 of 80 realistic portrait/landscape sizes"
+    },
+    {
+      "candidate": "wd native RGB core reuse",
+      "lines": 30,
+      "measured_cost": "JPEG 4096x3072 decode 169->223 ms and peak RSS 99.77->137.04 MiB (round 56)"
+    },
+    {
+      "candidate": "wd streamed weight digest",
+      "lines": 25,
+      "measured_cost": "32-64 MiB weight reread 156->215 ms (round 61)"
+    },
+    {
+      "candidate": "engine detection preflight fast path",
+      "lines": 30,
+      "measured_cost": "2048-source replay 89.3->128.2 ms (round 13)"
+    },
+    {
+      "candidate": "state Batch constructor catalog probe",
+      "lines": 6,
+      "measured_cost": "authorizer and peer-commit counterexamples (round 60)"
+    },
+    {
+      "candidate": "wd weight hash and session overlap",
+      "lines": 12,
+      "measured_cost": "two-CPU wall neutral, serial process CPU 6% lower; four-CPU round 37 2.575->1.331 s"
+    },
+    {
+      "candidate": "hoist five local sqlite3.DatabaseError imports",
+      "lines": 4,
+      "measured_cost": "importing vqx.engine would load sqlite3, breaking the lazy-import invariant"
+    },
+    {
+      "candidate": "plugin VQXLoadObservations.IS_CHANGED override",
+      "lines": 3,
+      "measured_cost": "tests/test_batches.py calls it positionally, which the inherited **inputs signature rejects"
+    }
+  ],
+  "statement_trace": {
+    "tests_run": 270,
+    "errors": 0,
+    "failures": 37,
+    "never_executed_functions": {
+      "engine.py": [],
+      "wd.py": [],
+      "state.py": [],
+      "cli.py": [],
+      "__main__.py": []
+    },
+    "missed_statements": {
+      "engine.py": [
+        {
+          "line": 70,
+          "text": "path = Path(value)"
+        },
+        {
+          "line": 71,
+          "text": "return bool(path.parts) and not path.anchor and \"..\" not in path.parts"
+        },
+        {
+          "line": 95,
+          "text": "raise ValueError(\"expected a regular source list file\")"
+        },
+        {
+          "line": 114,
+          "text": "relative = Path(name)"
+        },
+        {
+          "line": 115,
+          "text": "path = root / relative"
+        },
+        {
+          "line": 116,
+          "text": "parent = path.parent"
+        },
+        {
+          "line": 140,
+          "text": "\"\"\"Publish a manifest and return its dimensions Job/v1 batch ID.\"\"\""
+        },
+        {
+          "line": 152,
+          "text": "raise ValueError(f\"expected an image directory, got {directory}\")"
+        },
+        {
+          "line": 277,
+          "text": "raise ValueError(\"image exceeds the Pillow decoding limit\") from exc"
+        },
+        {
+          "line": 351,
+          "text": "from sqlite3 import DatabaseError"
+        },
+        {
+          "line": 353,
+          "text": "raise DatabaseError(f\"missing saved observation for asset {asset}\")"
+        },
+        {
+          "line": 408,
+          "text": "\"\"\"Report batch identity and committed progress, or identify it without a database.\"\"\""
+        },
+        {
+          "line": 413,
+          "text": "raise ValueError(f\"{manifest}: expected a regular manifest file\")"
+        },
+        {
+          "line": 444,
+          "text": "raise ValueError(\"expected a directory for the allowed source root\")"
+        },
+        {
+          "line": 468,
+          "text": "nonlocal tagger"
+        },
+        {
+          "line": 539,
+          "text": "\"\"\"Detect dimensions and optionally require the expected Job/v1 batch ID before opening state.\"\"\""
+        }
+      ],
+      "wd.py": [
+        {
+          "line": 118,
+          "text": "return False"
+        },
+        {
+          "line": 134,
+          "text": "return False"
+        },
+        {
+          "line": 171,
+          "text": "\"\"\"Return the first candidate box with identical native integer taps.\"\"\""
+        },
+        {
+          "line": 319,
+          "text": "try:"
+        },
+        {
+          "line": 320,
+          "text": "return len(os.sched_getaffinity(0)) > 1"
+        },
+        {
+          "line": 322,
+          "text": "return False"
+        },
+        {
+          "line": 389,
+          "text": "raise ValueError(\"wd-tags needs NumPy and ONNX Runtime; install vqx[wd] or use a local model environment\") fro"
+        },
+        {
+          "line": 455,
+          "text": "raise ValueError(\"expected one WD model input and one output\")"
+        },
+        {
+          "line": 459,
+          "text": "raise ValueError(\"expected a square float32 NHWC WD model input\")"
+        },
+        {
+          "line": 462,
+          "text": "raise ValueError(\"WD output width must match selected_tags.csv\")"
+        },
+        {
+          "line": 475,
+          "text": "raise ValueError(f\"WD inference failed: {exc}\") from exc"
+        },
+        {
+          "line": 477,
+          "text": "raise ValueError(\"WD returned an unexpected score shape\")"
+        }
+      ],
+      "state.py": [
+        {
+          "line": 160,
+          "text": "raise ValueError(f\"SQLite state {path} requires recovery; resume detection before querying\") from exc"
+        },
+        {
+          "line": 186,
+          "text": "raise ValueError(f\"SQLite state {path} has more successes than assets in the batch\")"
+        }
+      ],
+      "cli.py": [
+        {
+          "line": 42,
+          "text": "assets, sources = scan(args.directory, args.out, sources=args.sources)"
+        },
+        {
+          "line": 43,
+          "text": "print(f\"assets={assets} sources={sources} -> {args.out}\")"
+        }
+      ],
+      "__main__.py": [
+        {
+          "line": 1,
+          "text": "from .cli import main"
+        },
+        {
+          "line": 3,
+          "text": "if __name__ == \"__main__\":"
+        },
+        {
+          "line": 4,
+          "text": "raise SystemExit(main())"
+        }
+      ]
+    },
+    "instrumentation_limit": "Frame-inspecting tests fail under trace.Trace, so this coverage is a lower bound."
+  },
+  "full_call_vs_image_triage": {
+    "vqx_full_api_ms": 8969.527,
+    "reference_total_ms": 8040.954,
+    "vqx_over_reference_ratio": 1.1154804516976469,
+    "matching_input_tensors": 2,
+    "max_abs_error": 0.0
+  },
+  "weight_hash_overlap_ab": {
+    "overlap": {
+      "wall_ms": [
+        16078.491,
+        18516.533,
+        21996.277,
+        17579.315
+      ],
+      "cpu_ms": [
+        17188.933,
+        16511.618,
+        17514.235,
+        16126.107
+      ],
+      "wall_p50_ms": 18047.924,
+      "cpu_p50_ms": 16850.275
+    },
+    "serial": {
+      "wall_ms": [
+        22746.518,
+        17839.696,
+        22297.775,
+        17418.329
+      ],
+      "cpu_ms": [
+        16826.316,
+        15101.451,
+        15961.738,
+        15765.165
+      ],
+      "wall_p50_ms": 20068.735,
+      "cpu_p50_ms": 15863.452
+    },
+    "serial_over_overlap_wall_ratio_median": 1.0023,
+    "report_sha256": "c6a68ca06c7dd1854ae490a9faba632c62f6ef0b53648f6591c4c64c7afa4e47"
+  },
+  "replay_equivalence": {
+    "single_source": {
+      "byte_equal": true,
+      "phases": {
+        "replay": {
+          "current": [
+            61.193,
+            128.464
+          ],
+          "before": [
+            57.773,
+            131.356
+          ]
+        },
+        "status": {
+          "current": [
+            25.188,
+            60.028
+          ],
+          "before": [
+            27.186,
+            58.929
+          ]
+        },
+        "scoped_replay": {
+          "current": [
+            65.014,
+            117.423
+          ],
+          "before": [
+            61.478,
+            162.269
+          ]
+        },
+        "scan": {
+          "current": [
+            52.831,
+            123.677
+          ],
+          "before": [
+            49.728,
+            118.04
+          ]
+        }
+      }
+    },
+    "duplicate_sources": {
+      "byte_equal": true,
+      "phases": {
+        "replay": {
+          "current": [
+            29.418,
+            66.224
+          ],
+          "before": [
+            32.341,
+            73.55
+          ]
+        },
+        "status": {
+          "current": [
+            6.327,
+            22.29
+          ],
+          "before": [
+            7.04,
+            14.289
+          ]
+        },
+        "scoped_replay": {
+          "current": [
+            28.656,
+            61.39
+          ],
+          "before": [
+            36.197,
+            59.376
+          ]
+        },
+        "scan": {
+          "current": [
+            55.709,
+            121.448
+          ],
+          "before": [
+            54.752,
+            122.104
+          ]
+        }
+      }
+    }
+  },
+  "tests": {
+    "engine_model": {
+      "passed": 269,
+      "skipped": 2
+    },
+    "engine_floor": {
+      "passed": 268,
+      "skipped": 3
+    },
+    "engine_host": {
+      "passed": 267,
+      "skipped": 4
+    },
+    "node_comfy": {
+      "passed": 47,
+      "skipped": 0
+    },
+    "node_floor": {
+      "passed": 39,
+      "skipped": 8
+    }
+  },
+  "comfyui_restart": {
+    "initial_report_sha256": "030e842326a50dc06fdfef708811db8dbea71acef166a06439b244833d0418b1",
+    "resumed_report_sha256": "20336cd65608011e9b490253f6309e404e0abe8ae9d93d91e40d9b2ccb520a41",
+    "same_result_after_restart": true,
+    "same_batch_on_resubmit": true,
+    "resumed_report_equals_stateless": true
+  },
+  "scope": {
+    "line_counts": "Nonempty lines excluding whole-line comments over each package top-level *.py.",
+    "trace": "Standard-library trace.Trace count mode over unittest discovery in the model environment.",
+    "full_call": "bench_wd.py on two CPUs with the pinned model: one fresh VQX API call versus reference cold session plus evaluate.",
+    "overlap": "Five paired full calls alternating overlap and serial weight hashing with identical report bytes.",
+    "replay": "Benchmark sources unchanged; the compared packages differ only by the two engine deletions."
+  }
+}

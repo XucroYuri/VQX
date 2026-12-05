@@ -1,0 +1,71 @@
+{
+  "source_sha256": {
+    "before": "6dd3933315ba31d6f202ea66a7b3144d5b2c9490dcfe2a2207cb904bba9624b7",
+    "current": "3580b2873116426a1da7dfcdc3684e9a64283743aad5119ba44ad604539c53d1"
+  },
+  "image": [
+    24,
+    12537
+  ],
+  "input": [
+    1,
+    448,
+    448,
+    3
+  ],
+  "samples": {
+    "before": [
+      {
+        "pillow": "13.0.0",
+        "sha256": "7c11b6d9efaa35fb136643ff0d480d3320cd51182a282b6580740b128b1f650c",
+        "peak_rss_kib": 683900
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "7c11b6d9efaa35fb136643ff0d480d3320cd51182a282b6580740b128b1f650c",
+        "peak_rss_kib": 683904
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "7c11b6d9efaa35fb136643ff0d480d3320cd51182a282b6580740b128b1f650c",
+        "peak_rss_kib": 683992
+      }
+    ],
+    "current": [
+      {
+        "pillow": "13.0.0",
+        "sha256": "7c11b6d9efaa35fb136643ff0d480d3320cd51182a282b6580740b128b1f650c",
+        "peak_rss_kib": 53896
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "7c11b6d9efaa35fb136643ff0d480d3320cd51182a282b6580740b128b1f650c",
+        "peak_rss_kib": 53980
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "7c11b6d9efaa35fb136643ff0d480d3320cd51182a282b6580740b128b1f650c",
+        "peak_rss_kib": 53924
+      }
+    ],
+    "image_triage": [
+      {
+        "pillow": "13.0.0",
+        "sha256": "7c11b6d9efaa35fb136643ff0d480d3320cd51182a282b6580740b128b1f650c",
+        "peak_rss_kib": 682608
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "7c11b6d9efaa35fb136643ff0d480d3320cd51182a282b6580740b128b1f650c",
+        "peak_rss_kib": 682592
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "7c11b6d9efaa35fb136643ff0d480d3320cd51182a282b6580740b128b1f650c",
+        "peak_rss_kib": 682612
+      }
+    ]
+  },
+  "byte_equal": true,
+  "scope": "Peak RSS in fresh Python processes with common imports, generated RGB through BGR packing; no ONNX session."
+}

@@ -1,0 +1,300 @@
+{
+  "runtime": {
+    "python": "3.13.13",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.22.0",
+    "pillow": "13.0.0"
+  },
+  "engine_sha256": {
+    "before": "fdce12e9367a778a270eb6acb2ea034457f875d57e238d3d9e6ddc4fa595d7f6",
+    "current": "2d68bbd674be74cf6e4ed0b8605918aa760a9449298436ede087af4a12a3753a"
+  },
+  "benchmark_python_sha256": "a566efe450917e259d11e0e48398636af0333a2b95125d294082492f20013602",
+  "model_sha256": {
+    "model.onnx": "e6774bff34d43bd49f75a47db4ef217dce701c9847b546523eb85ff6dbba1db1",
+    "selected_tags.csv": "298633d94d0031d2081c0893f29c82eab7f0df00b08483ba8f29d1e979441217"
+  },
+  "frozen_stage_profile_two_assets": {
+    "affinity": [
+      0,
+      1
+    ],
+    "weights_bytes": 467460978,
+    "p50_stage_ms": {
+      "model_identity": 1578.652,
+      "ort_setup": 1979.543,
+      "read_source": 0.223,
+      "decode": 1.736,
+      "resize": 4.423,
+      "pack": 2.137,
+      "ort_run": 3560.469,
+      "publish": 0.319,
+      "call": 7272.43
+    },
+    "samples": [
+      {
+        "ns": {
+          "model_identity": [
+            1441806633
+          ],
+          "ort_setup": [
+            1984621559
+          ],
+          "read_source": [
+            136941,
+            122634
+          ],
+          "decode": [
+            2817708,
+            285588
+          ],
+          "resize": [
+            2987677,
+            2784433
+          ],
+          "pack": [
+            1986460,
+            693685
+          ],
+          "ort_run": [
+            1889698528,
+            1983349886
+          ],
+          "publish": [
+            377807
+          ],
+          "call": [
+            7502439914
+          ]
+        },
+        "sha256": "f230833596e9d2c87d35e30de30789d424b0d097a092b631db0cb054d26b8b62"
+      },
+      {
+        "ns": {
+          "model_identity": [
+            1715498289
+          ],
+          "ort_setup": [
+            1974464680
+          ],
+          "read_source": [
+            93774,
+            92269
+          ],
+          "decode": [
+            200994,
+            168332
+          ],
+          "resize": [
+            1592557,
+            1481660
+          ],
+          "pack": [
+            1206816,
+            386744
+          ],
+          "ort_run": [
+            1715650367,
+            1532239213
+          ],
+          "publish": [
+            259822
+          ],
+          "call": [
+            7042419186
+          ]
+        },
+        "sha256": "f230833596e9d2c87d35e30de30789d424b0d097a092b631db0cb054d26b8b62"
+      }
+    ],
+    "peak_rss_kib_after_both": 1569916
+  },
+  "overlap_probe_already_captured_weights": {
+    "results": [
+      {
+        "overlap": false,
+        "ns": 3034025916,
+        "cpu_ns": 3060495733
+      },
+      {
+        "overlap": true,
+        "ns": 1488832876,
+        "cpu_ns": 2523857848
+      },
+      {
+        "overlap": true,
+        "ns": 1172589413,
+        "cpu_ns": 1996004574
+      },
+      {
+        "overlap": false,
+        "ns": 2115932146,
+        "cpu_ns": 2153279771
+      }
+    ],
+    "vector_hash": "76fe8ae7093ce114a490c1f0f7cf43c1e9f894344395bf9bb8b515fe44d38be0",
+    "affinity": [
+      0,
+      1
+    ]
+  },
+  "ordinary_and_pinned_api_and_cli": {
+    "verified": {
+      "manifest_sha256": "2a2cf963db1207ab53a5e3565a0cfcc48877ddbd47483b078d9a063c8bd66f9d",
+      "observations_sha256": "f230833596e9d2c87d35e30de30789d424b0d097a092b631db0cb054d26b8b62",
+      "observations_bytes": 1482,
+      "observation_rows": 2,
+      "all_detections_byte_equal": true,
+      "all_status_reports_equal": true,
+      "matches_round_08_manifest_and_observations": true,
+      "checkpoint_status": {
+        "schema": "Job/v1",
+        "detector": "wd-tags",
+        "batch": "sha256:daf938cb5113f66cf5bd13f377a4c6c876154b156e361d8dd35d393275dd2070",
+        "total": 2,
+        "ok": 2,
+        "pending": 0,
+        "status": "complete"
+      }
+    },
+    "fresh_cli_samples": [
+      {
+        "round": 1,
+        "phase": "unpinned_full",
+        "wall_ns": 1124590986
+      },
+      {
+        "round": 1,
+        "phase": "pinned_full",
+        "wall_ns": 150437407
+      },
+      {
+        "round": 1,
+        "phase": "unpinned_status",
+        "wall_ns": 1028761700
+      },
+      {
+        "round": 1,
+        "phase": "pinned_status",
+        "wall_ns": 149316562
+      }
+    ],
+    "hot_api_samples": [
+      {
+        "round": 1,
+        "phase": "unpinned_full",
+        "wall_ns": 1537136498,
+        "session_inits": 0,
+        "inference_runs": 0,
+        "model_opens": 1,
+        "vocab_opens": 1
+      },
+      {
+        "round": 1,
+        "phase": "pinned_full",
+        "wall_ns": 1344246,
+        "session_inits": 0,
+        "inference_runs": 0,
+        "model_opens": 0,
+        "vocab_opens": 1
+      },
+      {
+        "round": 1,
+        "phase": "unpinned_status",
+        "wall_ns": 1388408123,
+        "session_inits": 0,
+        "inference_runs": 0,
+        "model_opens": 1,
+        "vocab_opens": 1
+      },
+      {
+        "round": 1,
+        "phase": "pinned_status",
+        "wall_ns": 961531,
+        "session_inits": 0,
+        "inference_runs": 0,
+        "model_opens": 0,
+        "vocab_opens": 1
+      },
+      {
+        "round": 2,
+        "phase": "stateless",
+        "wall_ns": 5782850735,
+        "session_inits": 1,
+        "inference_runs": 2,
+        "model_opens": 1,
+        "vocab_opens": 1
+      },
+      {
+        "round": 2,
+        "phase": "pinned_full",
+        "wall_ns": 1321870,
+        "session_inits": 0,
+        "inference_runs": 0,
+        "model_opens": 0,
+        "vocab_opens": 1
+      },
+      {
+        "round": 2,
+        "phase": "unpinned_full",
+        "wall_ns": 1309638824,
+        "session_inits": 0,
+        "inference_runs": 0,
+        "model_opens": 1,
+        "vocab_opens": 1
+      },
+      {
+        "round": 2,
+        "phase": "pinned_status",
+        "wall_ns": 726814,
+        "session_inits": 0,
+        "inference_runs": 0,
+        "model_opens": 0,
+        "vocab_opens": 1
+      },
+      {
+        "round": 2,
+        "phase": "unpinned_status",
+        "wall_ns": 1294601220,
+        "session_inits": 0,
+        "inference_runs": 0,
+        "model_opens": 1,
+        "vocab_opens": 1
+      }
+    ]
+  },
+  "single_cpu_cli": {
+    "cpu_affinity": [
+      4
+    ],
+    "worker_starts": 0,
+    "observation_sha256": "f230833596e9d2c87d35e30de30789d424b0d097a092b631db0cb054d26b8b62"
+  },
+  "onnx_counterexamples": {
+    "random_model_hex": "08083a8a010a45120673636f726573220d52616e646f6d556e69666f726d2a0c0a0564747970651801a001022a0e0a04736565641500002842a001012a0e0a05736861706540014003a00107120672616e646f6d5a1f0a05696d61676512160a14080112100a0208010a0208040a0208040a02080362180a0673636f726573120e0a0c080112080a0208010a02080342040a00100d",
+    "external_model_hex": "08083aa0010a180a0462696173120673636f72657322084964656e74697479120865787465726e616c2a3f0801080310014204626961736a140a086c6f636174696f6e1208626961732e62696e6a0b0a066f66667365741201306a0c0a066c656e6774681202313270015a1f0a05696d61676512160a14080112100a0208010a0208040a0208040a02080362180a0673636f726573120e0a0c080112080a0208010a02080342040a00100d",
+    "fresh_scores": {
+      "bad_hands": 0.000328707043081522,
+      "bad_anatomy": 0.524587094783783,
+      "watermark": 0.7354235053062439
+    },
+    "reused_scores": {
+      "bad_hands": 0.26330554485321045,
+      "bad_anatomy": 0.37622398138046265,
+      "watermark": 0.19628582894802094
+    },
+    "new_session_scores": {
+      "bad_hands": 0.000328707043081522,
+      "bad_anatomy": 0.524587094783783,
+      "watermark": 0.7354235053062439
+    },
+    "same_model_sha256": "37f3466f12ddfff2f8e80dda6322dc7dc85678f1cfb698c61b064ee0090f46e1",
+    "filename_loaded_scores": [
+      0.25,
+      0.75
+    ],
+    "bytes_rejected_relative_initializer": true,
+    "runtime": "1.22.0"
+  },
+  "scope": "Stage probes use two assets and measure nested wrappers. The overlap probe times hashing and session creation after acquiring model bytes. Balanced full-call latencies are recorded separately."
+}
