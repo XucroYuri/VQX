@@ -1,0 +1,71 @@
+{
+  "source_sha256": {
+    "before": "21fb4d0e709009510919200628801abc177a3f6b101772add56e71b917abb306",
+    "current": "6dd3933315ba31d6f202ea66a7b3144d5b2c9490dcfe2a2207cb904bba9624b7"
+  },
+  "image": [
+    24,
+    12544
+  ],
+  "input": [
+    1,
+    448,
+    448,
+    3
+  ],
+  "samples": {
+    "before": [
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 56284
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 56504
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 56336
+      }
+    ],
+    "current": [
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 53712
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 53908
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 53920
+      }
+    ],
+    "image_triage": [
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 683192
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 682900
+      },
+      {
+        "pillow": "13.0.0",
+        "sha256": "27f00965c83af5d75d39ab4785d4b83446d9b6b7a8e68ead84dfbbf5b4e9908d",
+        "peak_rss_kib": 683120
+      }
+    ]
+  },
+  "byte_equal": true,
+  "scope": "Three fresh processes per implementation with common imports, rotated order, RGB generation through BGR tensor creation, no ONNX session."
+}

@@ -1,0 +1,30 @@
+{
+  "source_sha256": {
+    "before": "485e9cadbde2e1af83c5cf17e0c3d78c7adbf50c02de2760420424bf31845fdc",
+    "current": "21fb4d0e709009510919200628801abc177a3f6b101772add56e71b917abb306"
+  },
+  "status": {
+    "schema": "Job/v1",
+    "detector": "wd-tags",
+    "batch": "sha256:e3c979ed816bf323eb2023815b8f8e7f57d2fdcd30f387164235a1e287c9182c",
+    "total": 4,
+    "ok": 4,
+    "pending": 0,
+    "status": "complete"
+  },
+  "observation_sha256": "53508b6232b446c7c708725e976030776df981fb5e9c6a5d8f7af1c0698a2e7c",
+  "checkpoint_sha256": "0934038517298df99c5a13560b846889116ead3e6a5064f26b4e9525415a6aba",
+  "fresh_checkpoint_byte_equal": true,
+  "offline_full_calls": {
+    "session_inits": 0,
+    "inference_runs": 0
+  },
+  "fresh_calls": {
+    "session_inits": 1,
+    "inference_runs": 4
+  },
+  "partial_portrait_calls": {
+    "session_inits": 1,
+    "inference_runs": 1
+  }
+}

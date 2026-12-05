@@ -10,6 +10,9 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["Pillow>=10"]
 
+[project.optional-dependencies]
+wd = ["numpy>=1.26", "onnxruntime>=1.22"]
+
 [project.scripts]
 vqx = "vqx.cli:main"
 

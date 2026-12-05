@@ -1,0 +1,67 @@
+; Model the exact byte stream fed to SHA-256 by the scanner.
+; A regular blocking read advances the file offset by the reported length
+; and overwrites precisely the returned prefix of the caller's buffer.
+; No property of the bytes beyond the returned prefix is assumed.
+(set-logic QF_AUFLIA)
+(set-option :produce-models true)
+
+(declare-const file (Array Int Int))
+(declare-const hashed (Array Int Int))
+(declare-const buffer (Array Int Int))
+(declare-const size Int)
+(declare-const offset Int)
+(declare-const count Int)
+(declare-const capacity Int)
+(declare-const index Int)
+
+(define-fun next-offset () Int (+ offset count))
+(define-fun next-hashed-byte ((i Int)) Int
+  (ite (< i offset) (select hashed i) (select buffer (- i offset))))
+
+(echo "A successful read extends the hashed prefix within the file (unsat)")
+(push)
+(assert (<= 0 offset))
+(assert (< 0 count))
+(assert (<= next-offset size))
+(assert (not (and (< offset next-offset) (<= next-offset size))))
+(check-sat)
+(pop)
+
+(echo "Appending the returned slice retains every byte of the old prefix (unsat)")
+(push)
+(assert (and (<= 0 index) (< index offset)))
+(assert (= (select hashed index) (select file index)))
+(assert (distinct (next-hashed-byte index) (select file index)))
+(check-sat)
+(pop)
+
+(echo "Every appended byte is taken from the corresponding file position (unsat)")
+(push)
+(assert (and (<= offset index) (< index next-offset)))
+(assert (<= count capacity))
+(assert (= (select buffer (- index offset)) (select file index)))
+(assert (not (and (<= 0 (- index offset))
+                  (< (- index offset) count)
+                  (= (next-hashed-byte index) (select file index)))))
+(check-sat)
+(pop)
+
+(echo "At EOF, a zero-length slice changes neither length nor byte prefix (unsat)")
+(push)
+(assert (= count 0))
+(assert (and (<= 0 index) (< index offset)))
+(assert (not (and (= next-offset offset) (= (next-hashed-byte index) (select hashed index)))))
+(check-sat)
+(pop)
+
+(echo "Feeding the whole buffer after a short final read appends stale bytes (sat)")
+(push)
+(assert (= capacity 2))
+(assert (= count 1))
+(assert (= offset 0))
+(assert (= size next-offset))
+(assert (= index next-offset))
+(assert (< index (+ offset capacity)))
+(check-sat)
+(get-value (count capacity index size))
+(pop)

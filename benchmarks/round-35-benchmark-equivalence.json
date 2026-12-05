@@ -1,0 +1,82 @@
+{
+  "source_sha256": {
+    "benchmark_python": {
+      "before": "eafd67030730f1cb07238fab339def55441377cec862fd790c04d619819dbcb2",
+      "current": "1e66d5019daa0e3dc4ad20aea0018dba5c13b0c97c040ff21c1205bf803c99ce"
+    },
+    "production": {
+      "engine": "fdce12e9367a778a270eb6acb2ea034457f875d57e238d3d9e6ddc4fa595d7f6",
+      "node": "668239280b873923ca2d23616d00d5384ca4b9f8ff26e284523661e1fbbe2c90"
+    }
+  },
+  "nonempty_noncomment_benchmark_python_lines": {
+    "before": 1997,
+    "current": 1977
+  },
+  "deterministic_comparison": {
+    "reports": 24,
+    "boundary_outcomes": 12,
+    "repeats": [
+      1,
+      2,
+      20
+    ],
+    "identical_report_sha256": "d0d39130aa3b20db03a148ec71edf9e6f2012c138616aa012d23709a22eb2b9e",
+    "raw_samples_and_key_order_identical": true,
+    "includes_negative_and_zero_clock_deltas": true
+  },
+  "help_commands": [
+    "bench_checkpoint_validation.py",
+    "bench_engine.py",
+    "bench_observation_reader.py",
+    "bench_replay.py",
+    "bench_scan.py",
+    "bench_sources.py",
+    "bench_state.py",
+    "bench_wd.py",
+    "bench_wd_compare.py",
+    "bench_wd_pin.py",
+    "bench_wd_state.py",
+    "bench_wd_threads.py",
+    "verify_comfy_batch.py"
+  ],
+  "live_dimension_and_reader_modes": [
+    "engine",
+    "scan",
+    "sources",
+    "sources_git",
+    "replay",
+    "state",
+    "status",
+    "reader",
+    "reader_isolated",
+    "reader_module"
+  ],
+  "pinned_local_wd": {
+    "versions": {
+      "python": "3.13.13",
+      "onnxruntime": "1.22.0",
+      "pillow": "13.0.0",
+      "numpy": "2.5.5"
+    },
+    "benchmarks": [
+      "reference",
+      "compare",
+      "validation",
+      "state",
+      "pin",
+      "threads"
+    ],
+    "reference_tensor_parity": 2,
+    "comparison_full_vector_parity": true,
+    "cached_validation_without_model_session": true,
+    "thread_comparison_max_full_vector_delta": 0.0
+  },
+  "comfyui_integration": {
+    "initial_report_sha256": "030e842326a50dc06fdfef708811db8dbea71acef166a06439b244833d0418b1",
+    "resumed_report_sha256": "20336cd65608011e9b490253f6309e404e0abe8ae9d93d91e40d9b2ccb520a41",
+    "same_result_after_restart": true,
+    "same_batch_on_resubmit": true,
+    "resumed_report_equals_stateless": true
+  }
+}

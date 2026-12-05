@@ -1,0 +1,88 @@
+{
+  "source_sha256": {
+    "engine": {
+      "before": "9e3297c09f97b4a38befdcf76db2f7130cdecc39e7ad27fbf39f4e0701196d94",
+      "current": "9e3297c09f97b4a38befdcf76db2f7130cdecc39e7ad27fbf39f4e0701196d94"
+    },
+    "node": {
+      "before": "1b77cfc2c092bfd59256d163e2656014bbade29640dabdf6d4b1186aec60568c",
+      "current": "1b77cfc2c092bfd59256d163e2656014bbade29640dabdf6d4b1186aec60568c"
+    },
+    "benchmark_python": {
+      "before": "6e78e230ba2d14175afe97d660d8bfc371ab1b56a8e46f8ed5198b2a67c9bb16",
+      "current": "6e78e230ba2d14175afe97d660d8bfc371ab1b56a8e46f8ed5198b2a67c9bb16"
+    }
+  },
+  "production_lines": {
+    "engine": 1078,
+    "node": 274,
+    "benchmark_python": 1985
+  },
+  "splice_deletion_attempt": {
+    "candidate": "engine._publish_observations single-source manual splice (6 lines)",
+    "method": "Patched the splice branch to False in the current package and ran bench_replay with 24 repeats and 2048 assets against the byte-identical baseline package.",
+    "byte_equal": true,
+    "cost": {
+      "single_source.replay": {
+        "before_p50_ms": 39.3525275,
+        "current_p50_ms": 51.3946925,
+        "ratio_median": 1.2717
+      },
+      "single_source.status": {
+        "before_p50_ms": 15.8538485,
+        "current_p50_ms": 15.9892565,
+        "ratio_median": 1.0162
+      },
+      "single_source.scoped_replay": {
+        "before_p50_ms": 43.9067105,
+        "current_p50_ms": 51.986802,
+        "ratio_median": 1.2224
+      },
+      "single_source.scan": {
+        "before_p50_ms": 42.669449,
+        "current_p50_ms": 42.148553,
+        "ratio_median": 1.0066
+      },
+      "duplicate_sources.replay": {
+        "before_p50_ms": 21.274213,
+        "current_p50_ms": 20.8851355,
+        "ratio_median": 0.9859
+      },
+      "duplicate_sources.status": {
+        "before_p50_ms": 5.979476,
+        "current_p50_ms": 5.99669,
+        "ratio_median": 0.9949
+      },
+      "duplicate_sources.scoped_replay": {
+        "before_p50_ms": 21.26257,
+        "current_p50_ms": 22.0008065,
+        "ratio_median": 1.0039
+      },
+      "duplicate_sources.scan": {
+        "before_p50_ms": 32.2312955,
+        "current_p50_ms": 31.8233145,
+        "ratio_median": 1.0124
+      }
+    },
+    "verdict": "kept: single-source replay p50 39.4 -> 51.4 ms (+27%), scoped replay 43.9 -> 52.0 ms (+22%); duplicate-source phases 0.99-1.01."
+  },
+  "tests": {
+    "engine_model": {
+      "passed": 269,
+      "skipped": 2
+    },
+    "engine_floor": {
+      "passed": 268,
+      "skipped": 3
+    },
+    "engine_host": {
+      "passed": 267,
+      "skipped": 4
+    },
+    "node_comfy": {
+      "passed": 47,
+      "skipped": 0
+    }
+  },
+  "scope": "src/vqx, the ComfyUI plugin and the benchmark package are byte-identical to the round-65 end state."
+}

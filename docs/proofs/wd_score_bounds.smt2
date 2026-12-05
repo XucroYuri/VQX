@@ -1,0 +1,31 @@
+; Model the native Python double score branch. Integers 0 and 1 are exactly
+; representable in binary64, so mixed int/float comparisons to those values
+; have the same predicates as comparing with native float literals.
+(set-logic QF_FP)
+(declare-const score (_ FloatingPoint 11 53))
+(define-fun int-zero () (_ FloatingPoint 11 53) ((_ to_fp 11 53) RNE #b000))
+(define-fun int-one () (_ FloatingPoint 11 53) ((_ to_fp 11 53) RNE #b001))
+(define-fun float-zero () (_ FloatingPoint 11 53) (_ +zero 11 53))
+(define-fun float-one () (_ FloatingPoint 11 53) ((_ to_fp 11 53) #x3ff0000000000000))
+(define-fun old-score () Bool (and (fp.leq int-zero score) (fp.leq score int-one)))
+(define-fun new-score () Bool (and (fp.leq float-zero score) (fp.leq score float-one)))
+(echo "Float literals preserve the closed interval test for every binary64 value (unsat)")
+(push)
+(assert (distinct old-score new-score))
+(check-sat)
+(pop)
+
+(echo "NaN and infinities cannot pass the interval test (unsat)")
+(push)
+(assert new-score)
+(assert (or (fp.isNaN score) (fp.isInfinite score)))
+(check-sat)
+(pop)
+
+(echo "Negative zero passes the interval and has different bits from positive zero (sat)")
+(push)
+(assert (= score (_ -zero 11 53)))
+(assert new-score)
+(assert (distinct score float-zero))
+(check-sat)
+(pop)

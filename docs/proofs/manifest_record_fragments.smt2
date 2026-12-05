@@ -1,0 +1,36 @@
+; E(x) denotes the native JSON encoder's non-ASCII-preserving string literal.
+; Use exactly the same quoted fragments as the compact object encoder. This
+; model checks composition and separators, not JSON or UTF-8 implementations.
+(set-logic QF_S)
+(declare-const asset-json String)
+(declare-const root-json String)
+(declare-const first-source-json String)
+(declare-const suffix String)
+(define-fun header () String "{""schema"":""Manifest/v1"",""asset"":")
+(define-fun root-field () String (str.++ ",""root"":" root-json))
+(define-fun compact-array () String (str.++ "[" first-source-json suffix "]"))
+(define-fun legacy () String (str.++ header asset-json root-field ",""sources"":" compact-array "}"))
+(define-fun cached-frame () String (str.++ ",""root"":" root-json ",""sources"":["))
+(define-fun current () String (str.++ header asset-json cached-frame first-source-json suffix "]}"))
+
+(echo "Hoisting the root and field prefix preserves compact JSON (unsat)")
+(push)
+(assert (distinct legacy current))
+(check-sat)
+(pop)
+
+(declare-const next-source-json String)
+(echo "Appending an element to the joined array preserves delimiters (unsat)")
+(push)
+(assert (distinct (str.++ "[" first-source-json (str.++ suffix "," next-source-json) "]")
+                  (str.++ (str.++ "[" first-source-json suffix) "," next-source-json "]")))
+(check-sat)
+(pop)
+
+(echo "Inserting raw filename text can lose the required JSON quoting (sat)")
+(push)
+(assert (= first-source-json """simple.png"""))
+(assert (= suffix ""))
+(assert (distinct current (str.++ header asset-json cached-frame "simple.png]}")))
+(check-sat)
+(pop)

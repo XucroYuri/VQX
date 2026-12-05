@@ -1,0 +1,174 @@
+{
+  "baseline_commit": "0add8113933b992f9bfcc37fbc4abb547b31eadd",
+  "python": "3.14.4",
+  "pillow": "12.1.1",
+  "repeats": 7,
+  "workloads": {
+    "small": {
+      "image_bytes": 42168,
+      "ignored_files": 0,
+      "baseline": {
+        "counts": {
+          "assets": 6,
+          "sources": 6,
+          "ok": 6,
+          "errors": 0
+        },
+        "scan_ns": [
+          871228,
+          855277,
+          832539,
+          790761,
+          809718,
+          841728,
+          823951
+        ],
+        "detect_ns": [
+          1885541,
+          1883582,
+          1843094,
+          1868933,
+          1847151,
+          1925301,
+          1935606
+        ],
+        "median_scan_ms": 0.832539,
+        "median_detect_ms": 1.883582,
+        "manifest_sha256": "e89b76a36931b94721a4b8d79ba311687d45b607ce8f1ec9b87f47ce660e19ba",
+        "observations_sha256": "de248e66c354ee5df76712551e9f4a45de3a3513e7c5a74695cb60567c581aaf"
+      }
+    },
+    "nested": {
+      "image_bytes": 6298368,
+      "ignored_files": 1024,
+      "baseline": {
+        "counts": {
+          "assets": 16,
+          "sources": 128,
+          "ok": 16,
+          "errors": 0
+        },
+        "scan_ns": [
+          28504716,
+          23873824,
+          24040247,
+          23664601,
+          23883568,
+          24913794,
+          24079112
+        ],
+        "detect_ns": [
+          7079333,
+          7186204,
+          7198005,
+          7139717,
+          7025747,
+          7041693,
+          7157016
+        ],
+        "median_scan_ms": 24.040247,
+        "median_detect_ms": 7.139717,
+        "manifest_sha256": "139d32aa90008c5ab16f1aa7d5ddbfa2fbb6b33a16c9b05300429d133281fd4a",
+        "observations_sha256": "0639520996df96ef1e31c4822f425afe0e9ca78c96831516602a2c7997e091d1",
+        "profile_scan": [
+          {
+            "function": "{method 'update' of '_hashlib.HASH' objects}",
+            "calls": 128,
+            "self_ms": 11.233,
+            "self_pct": 24.9
+          },
+          {
+            "function": "{built-in method posix.lstat}",
+            "calls": 1196,
+            "self_ms": 3.575,
+            "self_pct": 7.9
+          },
+          {
+            "function": "engine.py:42(_image_paths)",
+            "calls": 129,
+            "self_ms": 2.139,
+            "self_pct": 4.7
+          },
+          {
+            "function": "{method 'readinto' of '_io.BufferedReader' objects}",
+            "calls": 256,
+            "self_ms": 1.831,
+            "self_pct": 4.1
+          },
+          {
+            "function": "__init__.py:358(_tail)",
+            "calls": 1673,
+            "self_ms": 1.742,
+            "self_pct": 3.9
+          }
+        ]
+      }
+    },
+    "decode": {
+      "image_bytes": 8017564,
+      "ignored_files": 0,
+      "baseline": {
+        "counts": {
+          "assets": 4,
+          "sources": 4,
+          "ok": 4,
+          "errors": 0
+        },
+        "scan_ns": [
+          14818814,
+          15815975,
+          14889228,
+          14808461,
+          14556755,
+          14693917,
+          15631366
+        ],
+        "detect_ns": [
+          136678447,
+          139513754,
+          137059067,
+          135206552,
+          134367095,
+          134964835,
+          139483113
+        ],
+        "median_scan_ms": 14.818814,
+        "median_detect_ms": 136.678447,
+        "manifest_sha256": "21664cf8b31d501d3949a4e2ac97f16b473f2a3b669d02ff25f5a21f44c0b862",
+        "observations_sha256": "7f467d4740b66bacb523e6023d2f3bb3cdbb7262d9626bbf17dccbddcb362cfd",
+        "profile_detect": [
+          {
+            "function": "{method 'decode' of 'ImagingDecoder' objects}",
+            "calls": 127,
+            "self_ms": 113.398,
+            "self_pct": 83.0
+          },
+          {
+            "function": "{built-in method _hashlib.openssl_sha256}",
+            "calls": 4,
+            "self_ms": 13.361,
+            "self_pct": 9.8
+          },
+          {
+            "function": "{built-in method zlib.crc32}",
+            "calls": 292,
+            "self_ms": 1.723,
+            "self_pct": 1.3
+          },
+          {
+            "function": "{method 'read' of '_io.FileIO' objects}",
+            "calls": 4,
+            "self_ms": 1.702,
+            "self_pct": 1.2
+          },
+          {
+            "function": "{method 'read' of '_io.BytesIO' objects}",
+            "calls": 910,
+            "self_ms": 1.063,
+            "self_pct": 0.8
+          }
+        ]
+      }
+    }
+  }
+}

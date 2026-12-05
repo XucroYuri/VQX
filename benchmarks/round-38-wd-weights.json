@@ -1,0 +1,480 @@
+{
+  "source_sha256": {
+    "before": "2d68bbd674be74cf6e4ed0b8605918aa760a9449298436ede087af4a12a3753a",
+    "current": "66661df4af8ed4d68b4f0b469d9c6af1d59a32d16f7a2a067220dbed7e848a3d"
+  },
+  "model_sha256": {
+    "model.onnx": "e6774bff34d43bd49f75a47db4ef217dce701c9847b546523eb85ff6dbba1db1",
+    "selected_tags.csv": "298633d94d0031d2081c0893f29c82eab7f0df00b08483ba8f29d1e979441217"
+  },
+  "runtime": {
+    "python": "3.13.13",
+    "onnxruntime": "1.22.0",
+    "pillow": "13.0.0",
+    "numpy": "2.5.5"
+  },
+  "reread_verification": {
+    "runtime": "actual pinned local ORT environment",
+    "affinity": [
+      0,
+      1
+    ],
+    "source_sha256": {
+      "before": "2d68bbd674be74cf6e4ed0b8605918aa760a9449298436ede087af4a12a3753a",
+      "current": "66661df4af8ed4d68b4f0b469d9c6af1d59a32d16f7a2a067220dbed7e848a3d"
+    },
+    "samples": {
+      "before": [
+        {
+          "identity_ns": 933219986,
+          "identity_cpu_ns": 932960854,
+          "reread_ns": 1032204083,
+          "reread_cpu_ns": 1031970705
+        },
+        {
+          "identity_ns": 849785581,
+          "identity_cpu_ns": 849352292,
+          "reread_ns": 1045758992,
+          "reread_cpu_ns": 1045509883
+        },
+        {
+          "identity_ns": 822154624,
+          "identity_cpu_ns": 821803285,
+          "reread_ns": 981099903,
+          "reread_cpu_ns": 980993409
+        },
+        {
+          "identity_ns": 903402718,
+          "identity_cpu_ns": 902788651,
+          "reread_ns": 954921581,
+          "reread_cpu_ns": 954810328
+        },
+        {
+          "identity_ns": 1034159725,
+          "identity_cpu_ns": 1033965286,
+          "reread_ns": 1147874723,
+          "reread_cpu_ns": 1147561704
+        },
+        {
+          "identity_ns": 1044477052,
+          "identity_cpu_ns": 1043532191,
+          "reread_ns": 1177856409,
+          "reread_cpu_ns": 1177579685
+        },
+        {
+          "identity_ns": 1306680418,
+          "identity_cpu_ns": 1272178711,
+          "reread_ns": 1328756137,
+          "reread_cpu_ns": 1328533793
+        },
+        {
+          "identity_ns": 866921271,
+          "identity_cpu_ns": 866358364,
+          "reread_ns": 971728977,
+          "reread_cpu_ns": 971612645
+        },
+        {
+          "identity_ns": 937569537,
+          "identity_cpu_ns": 937383541,
+          "reread_ns": 989233647,
+          "reread_cpu_ns": 988973445
+        },
+        {
+          "identity_ns": 870473615,
+          "identity_cpu_ns": 870357693,
+          "reread_ns": 998353963,
+          "reread_cpu_ns": 998077686
+        },
+        {
+          "identity_ns": 878315085,
+          "identity_cpu_ns": 878285245,
+          "reread_ns": 977593715,
+          "reread_cpu_ns": 977570415
+        },
+        {
+          "identity_ns": 971214859,
+          "identity_cpu_ns": 970816052,
+          "reread_ns": 1205633755,
+          "reread_cpu_ns": 1205566458
+        }
+      ],
+      "current": [
+        {
+          "identity_ns": 845043365,
+          "identity_cpu_ns": 844793740,
+          "reread_ns": 586203499,
+          "reread_cpu_ns": 988329095
+        },
+        {
+          "identity_ns": 857390222,
+          "identity_cpu_ns": 856810236,
+          "reread_ns": 568975267,
+          "reread_cpu_ns": 962598454
+        },
+        {
+          "identity_ns": 824937403,
+          "identity_cpu_ns": 824629200,
+          "reread_ns": 597698576,
+          "reread_cpu_ns": 1002403304
+        },
+        {
+          "identity_ns": 828124560,
+          "identity_cpu_ns": 828044689,
+          "reread_ns": 754842426,
+          "reread_cpu_ns": 1158423258
+        },
+        {
+          "identity_ns": 935133141,
+          "identity_cpu_ns": 934984624,
+          "reread_ns": 843186704,
+          "reread_cpu_ns": 1348474335
+        },
+        {
+          "identity_ns": 912914523,
+          "identity_cpu_ns": 912160087,
+          "reread_ns": 907841374,
+          "reread_cpu_ns": 1381553860
+        },
+        {
+          "identity_ns": 1078231254,
+          "identity_cpu_ns": 1074609112,
+          "reread_ns": 936829213,
+          "reread_cpu_ns": 1511930868
+        },
+        {
+          "identity_ns": 1074412771,
+          "identity_cpu_ns": 1029854847,
+          "reread_ns": 766497495,
+          "reread_cpu_ns": 1172046587
+        },
+        {
+          "identity_ns": 907066000,
+          "identity_cpu_ns": 904153909,
+          "reread_ns": 810533780,
+          "reread_cpu_ns": 1246097413
+        },
+        {
+          "identity_ns": 850622359,
+          "identity_cpu_ns": 850333486,
+          "reread_ns": 575881171,
+          "reread_cpu_ns": 973771587
+        },
+        {
+          "identity_ns": 922041997,
+          "identity_cpu_ns": 921522918,
+          "reread_ns": 1005786591,
+          "reread_cpu_ns": 1193888967
+        },
+        {
+          "identity_ns": 954557686,
+          "identity_cpu_ns": 954257364,
+          "reread_ns": 861102016,
+          "reread_cpu_ns": 1090352973
+        }
+      ]
+    }
+  },
+  "streaming_identity": {
+    "engine_sha256": "66661df4af8ed4d68b4f0b469d9c6af1d59a32d16f7a2a067220dbed7e848a3d",
+    "affinity": [
+      0,
+      1
+    ],
+    "samples": {
+      "before": [
+        {
+          "wall_ns": 926779016,
+          "cpu_ns": 925855695
+        },
+        {
+          "wall_ns": 1150349428,
+          "cpu_ns": 1150083759
+        },
+        {
+          "wall_ns": 1066511021,
+          "cpu_ns": 958320408
+        },
+        {
+          "wall_ns": 840588981,
+          "cpu_ns": 840350637
+        },
+        {
+          "wall_ns": 1072374891,
+          "cpu_ns": 1072296836
+        },
+        {
+          "wall_ns": 893691447,
+          "cpu_ns": 893580906
+        },
+        {
+          "wall_ns": 837621266,
+          "cpu_ns": 837388563
+        },
+        {
+          "wall_ns": 835034869,
+          "cpu_ns": 834975249
+        },
+        {
+          "wall_ns": 952411795,
+          "cpu_ns": 952289270
+        },
+        {
+          "wall_ns": 1203034014,
+          "cpu_ns": 1202725328
+        },
+        {
+          "wall_ns": 910396797,
+          "cpu_ns": 910192542
+        },
+        {
+          "wall_ns": 869299350,
+          "cpu_ns": 869075958
+        },
+        {
+          "wall_ns": 824607729,
+          "cpu_ns": 824472188
+        },
+        {
+          "wall_ns": 813305965,
+          "cpu_ns": 812363574
+        },
+        {
+          "wall_ns": 853028245,
+          "cpu_ns": 852813410
+        },
+        {
+          "wall_ns": 822409934,
+          "cpu_ns": 822353695
+        }
+      ],
+      "current": [
+        {
+          "wall_ns": 849326819,
+          "cpu_ns": 849203389
+        },
+        {
+          "wall_ns": 888467947,
+          "cpu_ns": 888190358
+        },
+        {
+          "wall_ns": 1045643457,
+          "cpu_ns": 924077684
+        },
+        {
+          "wall_ns": 847306482,
+          "cpu_ns": 846889232
+        },
+        {
+          "wall_ns": 960066954,
+          "cpu_ns": 959965982
+        },
+        {
+          "wall_ns": 886459568,
+          "cpu_ns": 886433552
+        },
+        {
+          "wall_ns": 849326357,
+          "cpu_ns": 849256995
+        },
+        {
+          "wall_ns": 833180344,
+          "cpu_ns": 833077716
+        },
+        {
+          "wall_ns": 902709881,
+          "cpu_ns": 902482636
+        },
+        {
+          "wall_ns": 824503299,
+          "cpu_ns": 824382248
+        },
+        {
+          "wall_ns": 908493813,
+          "cpu_ns": 908208798
+        },
+        {
+          "wall_ns": 824734968,
+          "cpu_ns": 824697314
+        },
+        {
+          "wall_ns": 947186990,
+          "cpu_ns": 946809888
+        },
+        {
+          "wall_ns": 841481911,
+          "cpu_ns": 841171125
+        },
+        {
+          "wall_ns": 837495853,
+          "cpu_ns": 837289098
+        },
+        {
+          "wall_ns": 832329766,
+          "cpu_ns": 832253135
+        }
+      ]
+    },
+    "scope": "Sixteen alternating same-process model-file identity calls; no concurrent benchmark workloads."
+  },
+  "cli_vmhwm": {
+    "source_sha256": {
+      "before": "2d68bbd674be74cf6e4ed0b8605918aa760a9449298436ede087af4a12a3753a",
+      "current": "66661df4af8ed4d68b4f0b469d9c6af1d59a32d16f7a2a067220dbed7e848a3d"
+    },
+    "affinity": [
+      4,
+      5
+    ],
+    "report_sha256": "f230833596e9d2c87d35e30de30789d424b0d097a092b631db0cb054d26b8b62",
+    "samples": {
+      "empty": {
+        "before": [
+          {
+            "wall_ns": 1333949839,
+            "vmhwm_kib": 511792,
+            "weight_hash_jobs": []
+          },
+          {
+            "wall_ns": 1070827359,
+            "vmhwm_kib": 512000,
+            "weight_hash_jobs": []
+          }
+        ],
+        "current": [
+          {
+            "wall_ns": 1239302842,
+            "vmhwm_kib": 56452,
+            "weight_hash_jobs": []
+          },
+          {
+            "wall_ns": 897364021,
+            "vmhwm_kib": 56492,
+            "weight_hash_jobs": []
+          }
+        ]
+      },
+      "full": {
+        "before": [
+          {
+            "wall_ns": 883013180,
+            "vmhwm_kib": 56348,
+            "weight_hash_jobs": []
+          },
+          {
+            "wall_ns": 916904434,
+            "vmhwm_kib": 56352,
+            "weight_hash_jobs": []
+          }
+        ],
+        "current": [
+          {
+            "wall_ns": 931249594,
+            "vmhwm_kib": 56552,
+            "weight_hash_jobs": []
+          },
+          {
+            "wall_ns": 933813951,
+            "vmhwm_kib": 56560,
+            "weight_hash_jobs": []
+          }
+        ]
+      },
+      "partial": {
+        "before": [
+          {
+            "wall_ns": 4659316471,
+            "vmhwm_kib": 1503968,
+            "weight_hash_jobs": []
+          },
+          {
+            "wall_ns": 5045871934,
+            "vmhwm_kib": 1460156,
+            "weight_hash_jobs": []
+          }
+        ],
+        "current": [
+          {
+            "wall_ns": 4469553975,
+            "vmhwm_kib": 1463496,
+            "weight_hash_jobs": [
+              233570304
+            ]
+          },
+          {
+            "wall_ns": 4340810528,
+            "vmhwm_kib": 1448640,
+            "weight_hash_jobs": [
+              233570304
+            ]
+          }
+        ]
+      }
+    },
+    "pinned_cli_report_equal": true,
+    "scope": "Peak VmHWM from fresh Linux processes. Code and PyPI imports for each child use the same runtime."
+  },
+  "single_cpu_partial_cli": {
+    "worker_starts": 0,
+    "affinity": [
+      4
+    ],
+    "report_sha256": "f230833596e9d2c87d35e30de30789d424b0d097a092b631db0cb054d26b8b62"
+  },
+  "stateless_full_vector_parity": {
+    "assets": 3,
+    "scores_checked": 32583,
+    "matches_round_37_and_image_triage": true
+  },
+  "metadata_is_not_identity": {
+    "metadata_fields": [
+      "st_dev",
+      "st_ino",
+      "st_size",
+      "st_mtime_ns",
+      "st_ctime_ns"
+    ],
+    "first_metadata": [
+      36,
+      3687971,
+      8192,
+      1796438268682173189,
+      1796438268682173189
+    ],
+    "second_metadata": [
+      36,
+      3687971,
+      8192,
+      1796438268682173189,
+      1796438268682173189
+    ],
+    "before_sha256": "0428ce8fb5956b2eee84379a4a3e5a66c1ad7fa73e9111360fc738a978de368a",
+    "after_sha256": "76ad41e04e37185ff59f59f777bed946eae2a6a0de7fb67aab21992147914bb6",
+    "scope": "Both writes hit the same dirty MAP_SHARED page. Metadata alone cannot establish immutable bytes."
+  },
+  "preliminary_unaligned_stage_probe": [
+    {
+      "split": false,
+      "first_ns": 911410153,
+      "second_ns": 1238159868,
+      "midpoint": 0
+    },
+    {
+      "split": true,
+      "first_ns": 1013459370,
+      "second_ns": 771066518,
+      "midpoint": 233730489
+    },
+    {
+      "split": true,
+      "first_ns": 842202481,
+      "second_ns": 789297621,
+      "midpoint": 233730489
+    },
+    {
+      "split": false,
+      "first_ns": 876665678,
+      "second_ns": 1186926365,
+      "midpoint": 0
+    }
+  ]
+}

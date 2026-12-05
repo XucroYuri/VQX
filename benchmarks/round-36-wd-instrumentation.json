@@ -1,0 +1,333 @@
+{
+  "source_sha256": {
+    "before": {
+      "engine": "fdce12e9367a778a270eb6acb2ea034457f875d57e238d3d9e6ddc4fa595d7f6",
+      "node": "668239280b873923ca2d23616d00d5384ca4b9f8ff26e284523661e1fbbe2c90",
+      "benchmarks": "1e66d5019daa0e3dc4ad20aea0018dba5c13b0c97c040ff21c1205bf803c99ce"
+    },
+    "current": {
+      "engine": "fdce12e9367a778a270eb6acb2ea034457f875d57e238d3d9e6ddc4fa595d7f6",
+      "node": "668239280b873923ca2d23616d00d5384ca4b9f8ff26e284523661e1fbbe2c90",
+      "benchmarks": "a566efe450917e259d11e0e48398636af0333a2b95125d294082492f20013602"
+    }
+  },
+  "runtime": {
+    "python": "3.13.13",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.22.0",
+    "pillow": "13.0.0"
+  },
+  "model_sha256": {
+    "model.onnx": "e6774bff34d43bd49f75a47db4ef217dce701c9847b546523eb85ff6dbba1db1",
+    "selected_tags.csv": "298633d94d0031d2081c0893f29c82eab7f0df00b08483ba8f29d1e979441217"
+  },
+  "compare": {
+    "outputs_identical": true,
+    "inference": {
+      "before": {
+        "call_ns": {
+          "p50_ms": 6200.701167,
+          "p95_ms": 6526.458347,
+          "ns": [
+            5874943987,
+            6526458347
+          ]
+        },
+        "session_init_ns": {
+          "p50_ms": 1286.2482905,
+          "p95_ms": 1407.876895,
+          "ns": [
+            1407876895,
+            1164619686
+          ]
+        },
+        "run_ns": {
+          "p50_ms": 3576.4979445,
+          "p95_ms": 4103.343554,
+          "ns": [
+            3049652335,
+            4103343554
+          ]
+        }
+      },
+      "current": {
+        "call_ns": {
+          "p50_ms": 6837.0879895,
+          "p95_ms": 7846.138849,
+          "ns": [
+            5828037130,
+            7846138849
+          ]
+        },
+        "session_init_ns": {
+          "p50_ms": 1261.1974715,
+          "p95_ms": 1345.624163,
+          "ns": [
+            1345624163,
+            1176770780
+          ]
+        },
+        "run_ns": {
+          "p50_ms": 4400.224474,
+          "p95_ms": 5531.626844,
+          "ns": [
+            3268822104,
+            5531626844
+          ]
+        }
+      },
+      "image_triage": {
+        "call_ns": {
+          "p50_ms": 5559.385562,
+          "p95_ms": 5852.352078,
+          "ns": [
+            5266419046,
+            5852352078
+          ]
+        },
+        "session_init_ns": {
+          "p50_ms": 1346.955273,
+          "p95_ms": 1757.961755,
+          "ns": [
+            935948791,
+            1757961755
+          ]
+        },
+        "run_ns": {
+          "p50_ms": 4171.8710955,
+          "p95_ms": 4297.795621,
+          "ns": [
+            4297795621,
+            4045946570
+          ]
+        }
+      }
+    },
+    "tensor_sha256": {
+      "rgba-tall.png": "c65979ab83f96ceda716c19aa9c8b137fedf9a716bf4ee1202f0ca61cd7c5fd9",
+      "opaque-wide.png": "d6f987ab914fc78aff4067d63a327bd807ad87b92c4517fb2944a2c49555a5a7",
+      "panorama.png": "4d07bf54760c5042db17befd66005182b6f87141ebcf9da385b246b469a1d66e"
+    },
+    "full_vector_sha256": [
+      "2926852a152b3350895d11c62425545c8f907358ae6435f231443a75e4cc8d2b",
+      "09006120bd56d42d65f8eab10647bbbd3822669827722422852c1c9b22a708ce",
+      "497864dda01d80df49bbd13fda87f6b20c3504092fa5f1cc5a6acd3629c1f878"
+    ],
+    "jsonl_sha256": "a64453f56db13ae89afa4f68350dccbf3bc16e10a5a3145e6186731c5aca6f82"
+  },
+  "threads": {
+    "pairs": 2,
+    "verification": {
+      "atol": 1e-06,
+      "rtol": 0,
+      "tag_order": [
+        "bad_hands",
+        "bad_anatomy",
+        "watermark"
+      ],
+      "output_shape_per_run": [
+        1,
+        10861
+      ],
+      "same_prepared_input_tensors": true,
+      "same_ordered_non_score_fields_except_intra_op_threads": true,
+      "max_abs_delta_across_pairs": {
+        "selected": 0.0,
+        "full_vector": 0.0
+      }
+    },
+    "summary": {
+      "detect_wall": {
+        "p50_ms": {
+          "2": 6020.645285,
+          "4": 5787.4586065
+        },
+        "ratio_of_p50_2_over_4": 1.040291722905474,
+        "median_paired_ratio_2_over_4": 1.041057097067109
+      },
+      "ort_total": {
+        "p50_ms": {
+          "2": 3081.1190105,
+          "4": 2413.2464035
+        },
+        "ratio_of_p50_2_over_4": 1.2767527617699401,
+        "median_paired_ratio_2_over_4": 1.2720417722775386
+      }
+    },
+    "samples": [
+      {
+        "pair": 1,
+        "runs": [
+          {
+            "threads": 2,
+            "detect_wall_ns": 6654561209,
+            "ort_total_ns": 3454845628,
+            "ort_run_ns": [
+              1731359688,
+              1723485940
+            ],
+            "session_inits": 1,
+            "observations_sha256": "f230833596e9d2c87d35e30de30789d424b0d097a092b631db0cb054d26b8b62",
+            "max_abs_delta_vs_first": {
+              "selected": 0.0,
+              "full_vector": 0.0
+            }
+          },
+          {
+            "threads": 4,
+            "detect_wall_ns": 5749397088,
+            "ort_total_ns": 2563535841,
+            "ort_run_ns": [
+              1183315844,
+              1380219997
+            ],
+            "session_inits": 1,
+            "observations_sha256": "a8a1c6390054d060ea295667206a9a61187ae32428283ac7a4033d4641f5e3c4",
+            "max_abs_delta_vs_first": {
+              "selected": 0.0,
+              "full_vector": 0.0
+            }
+          }
+        ],
+        "paired_max_abs_delta": {
+          "selected": 0.0,
+          "full_vector": 0.0
+        }
+      },
+      {
+        "pair": 2,
+        "runs": [
+          {
+            "threads": 4,
+            "detect_wall_ns": 5825520125,
+            "ort_total_ns": 2262956966,
+            "ort_run_ns": [
+              1192241232,
+              1070715734
+            ],
+            "session_inits": 1,
+            "observations_sha256": "a8a1c6390054d060ea295667206a9a61187ae32428283ac7a4033d4641f5e3c4",
+            "max_abs_delta_vs_first": {
+              "selected": 0.0,
+              "full_vector": 0.0
+            }
+          },
+          {
+            "threads": 2,
+            "detect_wall_ns": 5386729361,
+            "ort_total_ns": 2707392393,
+            "ort_run_ns": [
+              1483848555,
+              1223543838
+            ],
+            "session_inits": 1,
+            "observations_sha256": "f230833596e9d2c87d35e30de30789d424b0d097a092b631db0cb054d26b8b62",
+            "max_abs_delta_vs_first": {
+              "selected": 0.0,
+              "full_vector": 0.0
+            }
+          }
+        ],
+        "paired_max_abs_delta": {
+          "selected": 0.0,
+          "full_vector": 0.0
+        }
+      }
+    ]
+  },
+  "pinned": {
+    "equal_reports": true,
+    "hot_api": {
+      "phases": {
+        "unpinned_full": {
+          "n": 2,
+          "p50_ms": 1013.537176,
+          "p95_ms": 1083.30162
+        },
+        "pinned_full": {
+          "n": 2,
+          "p50_ms": 1.0601605,
+          "p95_ms": 1.319407
+        },
+        "unpinned_status": {
+          "n": 2,
+          "p50_ms": 922.5205345,
+          "p95_ms": 955.897648
+        },
+        "pinned_status": {
+          "n": 2,
+          "p50_ms": 0.741404,
+          "p95_ms": 0.910077
+        },
+        "stateless": {
+          "n": 1,
+          "p50_ms": 5226.480236,
+          "p95_ms": 5226.480236
+        }
+      },
+      "speedup": {
+        "unpinned_full_over_pinned_full": {
+          "ratio_of_p50": 956.022390949295,
+          "median_within_pair_ratio": 999.7107622497224
+        },
+        "unpinned_status_over_pinned_status": {
+          "ratio_of_p50": 1244.2885855754757,
+          "median_within_pair_ratio": 1323.0073954323873
+        },
+        "stateless_over_unpinned_full": {
+          "ratio_of_p50": 5.156673440067284
+        },
+        "stateless_over_pinned_full": {
+          "ratio_of_p50": 4929.89527151785
+        }
+      }
+    },
+    "fresh_cli": {
+      "phases": {
+        "unpinned_full": {
+          "n": 1,
+          "p50_ms": 1197.102746,
+          "p95_ms": 1197.102746
+        },
+        "pinned_full": {
+          "n": 1,
+          "p50_ms": 233.08316,
+          "p95_ms": 233.08316
+        },
+        "unpinned_status": {
+          "n": 1,
+          "p50_ms": 1353.551432,
+          "p95_ms": 1353.551432
+        },
+        "pinned_status": {
+          "n": 1,
+          "p50_ms": 208.410172,
+          "p95_ms": 208.410172
+        }
+      },
+      "speedup": {
+        "unpinned_full_over_pinned_full": {
+          "ratio_of_p50": 5.135946955584436,
+          "median_within_pair_ratio": 5.135946955584436
+        },
+        "unpinned_status_over_pinned_status": {
+          "ratio_of_p50": 6.494651479871146,
+          "median_within_pair_ratio": 6.494651479871146
+        }
+      }
+    }
+  },
+  "reference_tensor_parity": 2,
+  "checkpoint_replay_equal": true,
+  "deterministic_trace_sha256": "22a8f226f80f2da93954e0e64b4f2487d8b5031cce0cb3cd80af49b8ff823bfd",
+  "inference_boundary_verification": {
+    "implementations": ["before", "current", "image_triage"],
+    "entry_input_hashes_checked": 9,
+    "return_full_vector_hashes_checked": 9,
+    "matched_deferred_hashes": true,
+    "outer_count": {"session_inits": 1, "inference_runs": 1},
+    "inner_count": {"session_inits": 0, "inference_runs": 1},
+    "methods_restored": true
+  },
+  "scope": "Instrumentation validation with one pinned local CPU model. A separate verification run hashed the buffers at inference entry and return. Timing depends on host load."
+}

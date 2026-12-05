@@ -1,0 +1,125 @@
+; An isolated source impulse scaled by 2^22 exposes one integer tap.
+; Coefficient extraction and support bounds are supplied by the audited
+; Pillow implementation and the coordinate and finite-width bounds.
+(set-logic QF_NIRA)
+(set-option :produce-models true)
+
+(declare-const left-coefficient Int)
+(declare-const right-coefficient Int)
+(declare-const source-pixel Int)
+(declare-const accumulator Int)
+(declare-const whole-filter-error Int)
+(declare-const cropped-filter-error Int)
+
+(assert (and (<= 0 source-pixel) (<= source-pixel 255)))
+(define-fun left-result () Int (+ accumulator (* source-pixel left-coefficient)))
+(define-fun right-result () Int (+ accumulator (* source-pixel right-coefficient)))
+
+(echo "A matching one-hot certificate preserves every RGB channel (unsat)")
+(push)
+(assert (= left-coefficient right-coefficient))
+(assert (distinct left-result right-result))
+(check-sat)
+(pop)
+
+(echo "A one-unit coefficient difference can change a pixel at a rounding boundary (sat)")
+(push)
+(assert (= right-coefficient (+ left-coefficient 1)))
+(assert (= source-pixel 83))
+(assert (= accumulator (- (* 128 4194304) 41)))
+(assert (= (div left-result 4194304) 127))
+(assert (= (div right-result 4194304) 128))
+(check-sat)
+(get-value (left-coefficient right-coefficient source-pixel))
+(pop)
+
+(echo "Equal coefficient sums cannot establish equal output for all inputs (sat)")
+(push)
+(assert (= whole-filter-error 1))
+(assert (= cropped-filter-error (- whole-filter-error)))
+(assert (distinct (* 255 whole-filter-error) (* 0 cropped-filter-error)))
+(check-sat)
+(get-value (whole-filter-error cropped-filter-error))
+(pop)
+
+(declare-const period Int)
+(declare-const left-position Int)
+(declare-const right-position Int)
+(declare-const overlap Int)
+
+(declare-const side Int)
+(declare-const size Int)
+(declare-const output-center Int)
+(declare-const output-index Int)
+(declare-const prefix Int)
+(assert (> size 0))
+(assert (>= side (* 2 size)))
+(define-fun initial-radius () Int (+ (* 4 side) (* 6 size)))
+(define-fun left-center () Int (* (+ (* 2 left-position) 1) size))
+(define-fun right-center () Int (* (+ (* 2 right-position) 1) size))
+
+(declare-const left-error Real)
+(declare-const right-error Real)
+(declare-const subtraction-error Real)
+(declare-const phase Real)
+(define-fun abs-real ((value Real)) Real (ite (< value 0.0) (- value) value))
+(define-fun float32-error () Real (/ 1.0 16384.0))
+(define-fun shifted-center-error () Real
+  (+ (* (- 1.0 phase) left-error) (* phase (+ right-error subtraction-error))))
+(define-fun shifted-scale-error () Real
+  (/ (+ (- right-error left-error) subtraction-error) 2.0))
+
+(echo "One neighboring binary32 value per endpoint stays within the tap envelope (unsat)")
+(push)
+; Retry fits a 512-pixel strip and has exactly two outputs. The bounds
+; permit binary32 conversion, one neighboring value and width subtraction.
+(assert (and (<= 0.0 phase) (<= phase 1.0)))
+(assert (<= (abs-real left-error) (* 3.0 float32-error)))
+(assert (<= (abs-real right-error) (* 3.0 float32-error)))
+(assert (<= (abs-real subtraction-error) float32-error))
+(assert (>= (+ (abs-real shifted-center-error) (* 2.0 (abs-real shifted-scale-error)) 0.000001)
+            (/ 1.0 1024.0)))
+(check-sat)
+(pop)
+
+(echo "Two taps in the full/crop union are closer than the chosen period (unsat)")
+(push)
+; In half-source-pixel units scaled by size: either tap center is no more
+; than 2*scale+3 pixels from the same ideal center (roundoff bound in docs).
+(assert (and (>= left-center (- output-center initial-radius))
+             (<= right-center (+ output-center initial-radius))))
+(assert (= period (+ (div (+ (* 4 side) (- size 1)) size) 8)))
+(assert (>= (- right-position left-position) period))
+(check-sat)
+(pop)
+
+(echo "An origin-zero prefix includes the right support of every retained sample (unsat)")
+(push)
+(assert (and (>= output-index 0) (< output-index prefix)))
+; Compare center+2*scale+.5 to prefix*scale+2*scale, allowing .25 pixels
+; of roundoff on either side. Both expressions are multiplied by 4*size.
+(assert (> (+ (* (+ (* 4 output-index) 10) side) (* 3 size))
+           (- (* (+ (* 4 prefix) 8) side) size)))
+(check-sat)
+(pop)
+
+(echo "Tap positions less than one period apart never share a probe row (unsat)")
+(push)
+(assert (> period 0))
+(assert (and (< left-position right-position) (< (- right-position left-position) period)))
+(assert (= (mod left-position period) (mod right-position period)))
+(check-sat)
+(pop)
+
+(echo "With insufficient spacing, opposite changes can occupy the same row (sat)")
+(push)
+(assert (= period 3))
+(assert (= left-position 77))
+(assert (= right-position 83))
+(assert (= (mod left-position period) (mod right-position period)))
+(assert (= whole-filter-error 1))
+(assert (= cropped-filter-error (- whole-filter-error)))
+(assert (= overlap (+ whole-filter-error cropped-filter-error)))
+(check-sat)
+(get-value (left-position right-position period overlap))
+(pop)

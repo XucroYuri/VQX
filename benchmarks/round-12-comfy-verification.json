@@ -1,0 +1,50 @@
+{
+  "comfyui_version": "0.46.0",
+  "python": "3.13.12",
+  "pillow": "13.0.0",
+  "workflow_template": "vqx-run-dimensions-batch",
+  "cpu_only": true,
+  "source_sha256": {
+    "src/vqx/engine.py": "c4700ba0a560326c412661493b87502d19e777548d734d212ab60413087cbb17",
+    "src/vqx/state.py": "ddb493f901a5b35fb34b9360ca46509303087234176564c48a71f60b6d6265ae",
+    "../ComfyUI-VQX/batches.py": "10168366367ce3f85e01894903e2a643a0b7299e3d2647150ca87a0c9f78ad8e",
+    "../ComfyUI-VQX/__init__.py": "4101a5d1ebc2e1b51ed6de9e3c3d27e07eefa76e15d7491ae69785b9a539b3eb",
+    "../ComfyUI-VQX/observations.py": "0c21fb9e530e196dac0b08eb9d4f54740631622f83150349663a19b846c65b80",
+    "../ComfyUI-VQX/example_workflows/vqx-run-dimensions-batch.json": "ac0e78f392dc258d8133c2d85dee97c8db381ecd702722d0909560c97d11e7f7"
+  },
+  "initial": {
+    "schema": "Job/v1",
+    "detector": "dimensions",
+    "batch": "sha256:87118418d1266224200d23e2d69ecb75a228a097b8ee212df8ddf5bfb5eaf92f",
+    "total": 2,
+    "ok": 1,
+    "pending": 1,
+    "status": "pending",
+    "report_available": true
+  },
+  "initial_report_sha256": "030e842326a50dc06fdfef708811db8dbea71acef166a06439b244833d0418b1",
+  "interrupted": {
+    "schema": "Job/v1",
+    "detector": "dimensions",
+    "batch": "sha256:a3b298fc64c38d826aa416b4e4f2d5ab0229daf6b3a8ff9ba56776ae783360fe",
+    "total": 2,
+    "ok": 1,
+    "pending": 1,
+    "status": "pending",
+    "report_available": false
+  },
+  "completed": {
+    "schema": "Job/v1",
+    "detector": "dimensions",
+    "batch": "sha256:a3b298fc64c38d826aa416b4e4f2d5ab0229daf6b3a8ff9ba56776ae783360fe",
+    "total": 2,
+    "ok": 2,
+    "pending": 0,
+    "status": "complete",
+    "report_available": true
+  },
+  "resumed_report_sha256": "20336cd65608011e9b490253f6309e404e0abe8ae9d93d91e40d9b2ccb520a41",
+  "same_batch_on_resubmit": true,
+  "same_result_after_restart": true,
+  "resumed_report_equals_stateless": true
+}

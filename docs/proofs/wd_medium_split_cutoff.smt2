@@ -1,0 +1,43 @@
+; The existing 32 MiB threshold was applied to each half, not to the full
+; file. New eligibility permits an extra split only for an ordinary reader.
+; All split digests and the immutable-byte/no-collision premise are handled
+; by wd_deferred_sha256.smt2.
+(set-logic QF_LIA)
+(declare-const bytes Int)
+(declare-const half Int)
+(declare-const threshold Int)
+(declare-const ordinary-reader Bool)
+(declare-const affinity Bool)
+(assert (and (> threshold 0) (>= bytes 0) (= half (div bytes 2))))
+(define-fun old-split () Bool (and (>= half threshold) affinity))
+(define-fun new-split () Bool (and (or (>= half threshold)
+                                      (and ordinary-reader (>= half (div threshold 2)))) affinity))
+(echo "Previously split cases still split (unsat)")
+(push)
+(assert (and old-split (not new-split)))
+(check-sat)
+(pop)
+
+(echo "Custom readers keep their previous decision (unsat)")
+(push)
+(assert (not ordinary-reader))
+(assert (distinct old-split new-split))
+(check-sat)
+(pop)
+
+(echo "An ordinary 32--64 MiB file admits a newly retained prefix (sat)")
+(push)
+(assert (= threshold 33554432))
+(assert (= bytes 50331648))
+(assert ordinary-reader)
+(assert affinity)
+(assert (and new-split (not old-split)))
+(check-sat)
+(pop)
+
+(echo "A one-CPU run keeps the original serial path (unsat)")
+(push)
+(assert (not affinity))
+(assert (or old-split new-split))
+(check-sat)
+(pop)
